@@ -22,11 +22,15 @@ public class Lock {
     @GeneratedValue
     private long id;
 
-    @Column(name = "lock_tab")
-    private boolean lockTab;
 
-    @Column(name = "lock_tab_iron")
-    private boolean lockTabIron;
+    @Column(name = "iron_cap_lock")
+    private boolean ironCapLock;
+
+    @Column(name = "Three_Hole_Right_Locking_Tab_Retainer")
+    private boolean ThreeHoleRightLockingTabRetainer;
+
+    @Column(name = "Two_hole_left_lock_tab_retainer")
+    private boolean TwoHoleLeftLockTabRetainer;
 
     @ManyToMany(
             fetch = FetchType.LAZY,

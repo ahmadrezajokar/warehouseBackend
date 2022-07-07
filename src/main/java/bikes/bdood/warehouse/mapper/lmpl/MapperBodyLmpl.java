@@ -1,13 +1,8 @@
 package bikes.bdood.warehouse.mapper.lmpl;
 
 import bikes.bdood.warehouse.entity.Body;
-import bikes.bdood.warehouse.entity.Command;
-import bikes.bdood.warehouse.entity.FrontWheel;
 import bikes.bdood.warehouse.mapper.MapperBody;
-import bikes.bdood.warehouse.mapper.MapperCommand;
 import bikes.bdood.warehouse.model.BodyModel;
-import bikes.bdood.warehouse.model.CommandModel;
-import bikes.bdood.warehouse.model.FrontWheelModel;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.processing.Generated;
@@ -31,11 +26,31 @@ public class MapperBodyLmpl implements MapperBody {
         }
         BodyModel bodyModel = new BodyModel();
         bodyModel.setId(body.getId());
-        bodyModel.setBasket(body.isBasket());
+        bodyModel.setBasketSpringwasher(body.isBasketSpringwasher());
+        bodyModel.setBasketFlatWasher(body.isBasketFlatWasher());
+        bodyModel.setForkedRailBullet(body.isForkedRailBullet());
+        bodyModel.setBasketScrew(body.isBasketScrew());
+        bodyModel.setPlugWasher(body.isPlugWasher());
+        bodyModel.setWasherNutPlugInstallation(body.isWasherNutPlugInstallation());
+        bodyModel.setWasherNutPlugInstallation(body.isWasherNutPlugInstallation());
+        bodyModel.setRemoveFrontFork(body.isRemoveFrontFork());
+        bodyModel.setRearFenderWithoutShade(body.isRearFenderWithoutShade());
+        bodyModel.setShortTrunkFrameScrew(body.isShortTrunkFrameScrew());
+        bodyModel.setFenderBolt(body.isFenderBolt());
+        bodyModel.setFenderWasher(body.isFenderWasher());
+        bodyModel.setRivet(body.isRivet());
+        bodyModel.setRearFenderUpper(body.isRearFenderUpper());
+        bodyModel.setRearFenderFlare(body.isRearFenderFlare());
+        bodyModel.setRearFender(body.isRearFender());
+        bodyModel.setWideChainFrameScrew(body.isWideChainFrameScrew());
+        bodyModel.setFrameFlatWasher(body.isFrameFlatWasher());
+        bodyModel.setChainFrameBolt(body.isChainFrameBolt());
+        bodyModel.setAutomaticScrewTrunkFrame(body.isAutomaticScrewTrunkFrame());
+        bodyModel.setLongTrunkFrameScrew(body.isLongTrunkFrameScrew());
+        bodyModel.setShortTrunkFrameScrew(body.isShortTrunkFrameScrew());
         bodyModel.setUsers(body.getUsers());
-        bodyModel.setTheFrontBright(body.isTheFrontBright());
-        bodyModel.setFullSaddle(body.isFullSaddle());
-        bodyModel.setTwoFrontBranches(body.isTwoFrontBranches());
+        bodyModel.setCreate(body.getCreate());
+        bodyModel.setUpdate(body.getUpdate());
         return bodyModel;
     }
 
@@ -46,11 +61,31 @@ public class MapperBodyLmpl implements MapperBody {
         }
         Body body = new Body();
         body.setId(bodyModel.getId());
-        body.setBasket(bodyModel.isBasket());
+        body.setBasketSpringwasher(bodyModel.isBasketSpringwasher());
+        body.setBasketFlatWasher(bodyModel.isBasketFlatWasher());
+        body.setForkedRailBullet(bodyModel.isForkedRailBullet());
+        body.setBasketScrew(bodyModel.isBasketScrew());
+        body.setPlugWasher(bodyModel.isPlugWasher());
+        body.setWasherNutPlugInstallation(bodyModel.isWasherNutPlugInstallation());
+        body.setWasherNutPlugInstallation(bodyModel.isWasherNutPlugInstallation());
+        body.setRemoveFrontFork(bodyModel.isRemoveFrontFork());
+        body.setRearFenderWithoutShade(bodyModel.isRearFenderWithoutShade());
+        body.setShortTrunkFrameScrew(bodyModel.isShortTrunkFrameScrew());
+        body.setFenderBolt(bodyModel.isFenderBolt());
+        body.setFenderWasher(bodyModel.isFenderWasher());
+        body.setRivet(bodyModel.isRivet());
+        body.setRearFenderUpper(bodyModel.isRearFenderUpper());
+        body.setRearFenderFlare(bodyModel.isRearFenderFlare());
+        body.setRearFender(bodyModel.isRearFender());
+        body.setWideChainFrameScrew(bodyModel.isWideChainFrameScrew());
+        body.setFrameFlatWasher(bodyModel.isFrameFlatWasher());
+        body.setChainFrameBolt(bodyModel.isChainFrameBolt());
+        body.setAutomaticScrewTrunkFrame(bodyModel.isAutomaticScrewTrunkFrame());
+        body.setLongTrunkFrameScrew(bodyModel.isLongTrunkFrameScrew());
+        body.setShortTrunkFrameScrew(bodyModel.isShortTrunkFrameScrew());
         body.setUsers(bodyModel.getUsers());
-        body.setTheFrontBright(bodyModel.isTheFrontBright());
-        body.setFullSaddle(bodyModel.isFullSaddle());
-        body.setTwoFrontBranches(bodyModel.isTwoFrontBranches());
+        body.setCreate(bodyModel.getCreate());
+        body.setUpdate(bodyModel.getUpdate());
         return body;
     }
 

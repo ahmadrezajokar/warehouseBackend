@@ -88,6 +88,30 @@ public class NumBy {
     private Set<BackWheel> backWheels = new HashSet<>();
 
 
+    @ManyToMany(fetch = FetchType.LAZY,
+            cascade = {
+                    CascadeType.PERSIST,
+                    CascadeType.MERGE
+            })
+    @JoinTable(
+            name = "NumBy_Stirrup",
+            joinColumns = @JoinColumn(name = "NumBy_id"),
+            inverseJoinColumns = @JoinColumn(name = "Stirrup_id")
+    )
+    private Set<Stirrup> stirrups = new HashSet<>();
+
+    @ManyToMany(fetch = FetchType.LAZY,
+            cascade = {
+                    CascadeType.PERSIST,
+                    CascadeType.MERGE
+            })
+    @JoinTable(
+            name = "NumBy_Saddle",
+            joinColumns = @JoinColumn(name = "NumBy_id"),
+            inverseJoinColumns = @JoinColumn(name = "Saddle_id")
+    )
+    private Set<Saddle> saddles = new HashSet<>();
+
 
     @CreationTimestamp
     @Column(name = "create_at")

@@ -25,22 +25,34 @@ public class NumByModel implements Serializable {
 
     @JsonProperty(value = "id")
     private Long id;
+
     @JsonProperty(value = "db_number_by")
     private Long numberBy;
+
     @JsonProperty(value = "locks")
     private Set<Lock> locks = new HashSet<>();
+
     @JsonProperty(value = "frontWheels")
     private Set<FrontWheel> frontWheels = new HashSet<>();
+
     @JsonProperty(value = "commands")
     private Set<Command> commands = new HashSet<>();
+
     @JsonProperty(value = "bodies")
     private Set<Body> bodies = new HashSet<>();
+
     @JsonProperty(value = "backWheels")
     private Set<BackWheel> backWheels = new HashSet<>();
-    @CreationTimestamp
+
+    @JsonProperty(value = "stirrups")
+    private Set<Stirrup> stirrups = new HashSet<>();
+
+    @JsonProperty(value = "saddles")
+    private Set<Saddle> saddles = new HashSet<>();
+
     @JsonProperty(value = "create_at")
     private LocalDateTime create;
-    @UpdateTimestamp
+
     @JsonProperty(value = "update_at")
     private LocalDateTime update;
 

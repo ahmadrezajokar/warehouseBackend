@@ -24,19 +24,33 @@ public class Command {
     @GeneratedValue
     private long id;
 
+    @Column(name = "command")
     private boolean command;
 
-    @Column(name = "front_brake_wire")
-    private boolean frontBrakeWire;
-
-    @Column(name = "rear_brake_wire")
-    private boolean rearBrakeWire;
-
-    @Column(name = "right_brake_lining")
-    private boolean rightBrakeLining;
-
-    @Column(name = "left_brake_lining")
-    private boolean leftBrakeLining;
+    @Column(name = "handle_rubber")
+    private boolean handleRubber;
+    @Column(name = "alarm")
+    private boolean alarm;
+    @Column(name = "Steering_mechanism")
+    private boolean SteeringMechanism;
+    @Column(name = "Order_barcode")
+    private boolean OrderBarcode;
+    @Column(name = "Command_bar_code_shield")
+    private boolean CommandBarCodeShield;
+    @Column(name = "Command_barcode_rivet")
+    private boolean CommandBarcodeRivet;
+    @Column(name = "Cathy_pin")
+    private boolean CathyPin;
+    @Column(name = "Brake_wire_adjustment_screw")
+    private boolean BrakeWireAdjustmentScrew;
+    @Column(name = "Catty_installation_screw")
+    private boolean CattyInstallationScrew;
+    @Column(name = "Steering_wheel_holder")
+    private boolean SteeringWheelHolder;
+    @Column(name = "Steering_wheel_retaining_screw")
+    private boolean SteeringWheelRetainingScrew;
+    @Column(name = "steering_wheel_spacer")
+    private boolean steeringWheelSpacer;
 
     @CreationTimestamp
     @Column(name = "create_at")
@@ -46,9 +60,6 @@ public class Command {
     @Column(name = "update_at")
     private LocalDateTime update;
 
-    @ManyToMany(
-            fetch = FetchType.LAZY,
-            mappedBy = "commands"
-    )
+    @ManyToMany(fetch = FetchType.LAZY, mappedBy = "commands")
     private Set<NumBy> users = new HashSet<>();
 }

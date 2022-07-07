@@ -1,8 +1,10 @@
 package bikes.bdood.warehouse.controller;
 
+import bikes.bdood.warehouse.entity.BackWheel;
 import bikes.bdood.warehouse.service.ServiceBackWheel;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping(path = "/wareHouse/backWheel")
@@ -13,15 +15,15 @@ public class ControllerBackWheel {
     public ControllerBackWheel(ServiceBackWheel serviceBackWheel) {
         this.serviceBackWheel = serviceBackWheel;
     }
-//    @GetMapping("/get")
-//    public List<Products> getData (){
-//        return serviceProducts.getData();
-//    }
-//
-//    @PostMapping("/create")
-//    public Products getCreate (@RequestBody Products products){
-//        return serviceProducts.Create(products);
-//    }
-//
+    @GetMapping("/get")
+    public List<BackWheel> getData (){
+        return serviceBackWheel.getData();
+    }
+
+    @PostMapping("/create")
+    public BackWheel getCreate (@RequestBody BackWheel backWheel){
+        return serviceBackWheel.Create(backWheel);
+    }
+
 
 }

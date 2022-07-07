@@ -29,18 +29,23 @@ public class MapperCommandLmpl implements MapperCommand {
         if(command == null){
             return null;
         }
+
         CommandModel commandModel = new CommandModel();
         commandModel.setId(command.getId());
         commandModel.setCommand(command.isCommand());
         commandModel.setCreate(command.getCreate());
         commandModel.setUpdate(command.getUpdate());
         commandModel.setUsers(command.getUsers());
-        commandModel.setFrontBrakeWire(command.isFrontBrakeWire());
-        commandModel.setLeftBrakeLining(command.isLeftBrakeLining());
-        commandModel.setRearBrakeWire(command.isRearBrakeWire());
-        commandModel.setRightBrakeLining(command.isRightBrakeLining());
-
-
+        commandModel.setSteeringWheelSpacer(command.isSteeringWheelSpacer());
+        commandModel.setSteeringWheelRetainingScrew(command.isSteeringWheelRetainingScrew());
+        commandModel.setSteeringWheelHolder(command.isSteeringWheelHolder());
+        commandModel.setCattyInstallationScrew(command.isCattyInstallationScrew());
+        commandModel.setCathyPin(command.isCathyPin());
+        commandModel.setCommandBarcodeRivet(command.isCommandBarcodeRivet());
+        commandModel.setCommandBarCodeShield(command.isCommandBarCodeShield());
+        commandModel.setOrderBarcode(command.isOrderBarcode());
+        commandModel.setSteeringMechanism(command.isSteeringMechanism());
+        commandModel.setAlarm(command.isAlarm());
         return commandModel;
     }
 
@@ -49,16 +54,23 @@ public class MapperCommandLmpl implements MapperCommand {
         if(commandModel == null){
             return null;
         }
+
         Command command = new Command();
         command.setId(commandModel.getId());
         command.setCommand(commandModel.isCommand());
         command.setCreate(commandModel.getCreate());
         command.setUpdate(commandModel.getUpdate());
         command.setUsers(commandModel.getUsers());
-        command.setFrontBrakeWire(commandModel.isFrontBrakeWire());
-        command.setLeftBrakeLining(commandModel.isLeftBrakeLining());
-        command.setRearBrakeWire(commandModel.isRearBrakeWire());
-        command.setRightBrakeLining(commandModel.isRightBrakeLining());
+        command.setSteeringWheelSpacer(commandModel.isSteeringWheelSpacer());
+        command.setSteeringWheelRetainingScrew(commandModel.isSteeringWheelRetainingScrew());
+        command.setSteeringWheelHolder(commandModel.isSteeringWheelHolder());
+        command.setCattyInstallationScrew(commandModel.isCattyInstallationScrew());
+        command.setCathyPin(commandModel.isCathyPin());
+        command.setCommandBarcodeRivet(commandModel.isCommandBarcodeRivet());
+        command.setCommandBarCodeShield(commandModel.isCommandBarCodeShield());
+        command.setOrderBarcode(commandModel.isOrderBarcode());
+        command.setSteeringMechanism(commandModel.isSteeringMechanism());
+        command.setAlarm(commandModel.isAlarm());
         return command;
     }
 

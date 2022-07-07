@@ -1,8 +1,8 @@
 package bikes.bdood.warehouse.service.lmpl;
 
 import bikes.bdood.warehouse.entity.BackWheel;
+import bikes.bdood.warehouse.mapper.MapperBackWheel;
 import bikes.bdood.warehouse.repository.RepositoryBackWheel;
-import bikes.bdood.warehouse.repository.RepositoryBody;
 import bikes.bdood.warehouse.service.ServiceBackWheel;
 import org.springframework.stereotype.Service;
 
@@ -12,16 +12,19 @@ import java.util.List;
 public class ServiceBackWheelLmpl implements ServiceBackWheel {
 
     private final RepositoryBackWheel repositoryBackWheel;
+    private final MapperBackWheel mapperBackWheel;
 
-    public ServiceBackWheelLmpl(RepositoryBackWheel repositoryBackWheel) {
+    public ServiceBackWheelLmpl(RepositoryBackWheel repositoryBackWheel, MapperBackWheel mapperBackWheel) {
         this.repositoryBackWheel = repositoryBackWheel;
+        this.mapperBackWheel = mapperBackWheel;
     }
 
     public List<BackWheel> getData() {
-        return repositoryBackWheel.findAll();
+        return mapperBackWheel.ModelToEntities(mapperBackWheel.entitiesToModels(repositoryBackWheel.findAll()));
     }
 
     public BackWheel Create(BackWheel backWheel) {
-        return repositoryBackWheel.save(backWheel);
+        return mapperBackWheel.ModelToEntity(mapperBackWheel.entityToModel(repositoryBackWheel.save(backWheel)));
     }
+
 }
