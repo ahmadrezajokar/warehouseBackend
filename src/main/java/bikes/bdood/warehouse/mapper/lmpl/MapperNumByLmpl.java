@@ -26,12 +26,8 @@ public class MapperNumByLmpl implements MapperNumBy {
         }
         NumByModel numByModel = new NumByModel();
         numByModel.setId(numBy.getId());
-        numByModel.setCommands(numBy.getCommands());
-        numByModel.setBodies(numBy.getBodies());
-        numByModel.setBackWheels(numBy.getBackWheels());
         numByModel.setCreate(numBy.getCreate());
-        numByModel.setLocks(numBy.getLocks());
-        numByModel.setFrontWheels(numBy.getFrontWheels());
+        numByModel.setCategories(numBy.getCategories());
         numByModel.setUpdate(numBy.getUpdate());
         numByModel.setNumberBy(numBy.getNumberBy());
         return numByModel;
@@ -44,12 +40,8 @@ public class MapperNumByLmpl implements MapperNumBy {
         }
         NumBy numBy = new NumBy();
         numBy.setId(numByModel.getId());
-        numBy.setCommands(numByModel.getCommands());
-        numBy.setBodies(numByModel.getBodies());
         numBy.setCreate(numByModel.getCreate());
-        numBy.setBackWheels(numByModel.getBackWheels());
-        numBy.setLocks(numByModel.getLocks());
-        numBy.setFrontWheels(numByModel.getFrontWheels());
+        numBy.setCategories(numByModel.getCategories());
         numBy.setUpdate(numByModel.getUpdate());
         numBy.setNumberBy(numByModel.getNumberBy());
         return numBy;

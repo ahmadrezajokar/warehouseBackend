@@ -8,6 +8,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 import javax.persistence.*;
 import java.time.LocalDateTime;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -20,72 +21,15 @@ public class NumBy {
 
 
     @Id
-    @GeneratedValue()
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "db_number_by")
-    private Long numberBy;
+    @Column(name = "numberBy")
+    private String numberBy;
 
 
-    @ManyToMany(fetch = FetchType.LAZY,
-            cascade = {
-                    CascadeType.PERSIST,
-                    CascadeType.MERGE
-            })
-    @JoinTable(
-            name = "NumBy_Lock",
-            joinColumns = @JoinColumn(name = "NumBy_id"),
-            inverseJoinColumns = @JoinColumn(name = "Lock_id")
-    )
-    private Set<Lock> locks = new HashSet<>();
-
-    @ManyToMany(fetch = FetchType.LAZY,
-            cascade = {
-                    CascadeType.PERSIST,
-                    CascadeType.MERGE
-            })
-    @JoinTable(
-            name = "NumBy_Front_Wheel",
-            joinColumns = @JoinColumn(name = "NumBy_id"),
-            inverseJoinColumns = @JoinColumn(name = "FrontWheel_id")
-    )
-    private Set<FrontWheel> frontWheels = new HashSet<>();
-
-    @ManyToMany(fetch = FetchType.LAZY,
-            cascade = {
-                    CascadeType.PERSIST,
-                    CascadeType.MERGE
-            })
-    @JoinTable(
-            name = "NumBy_Command",
-            joinColumns = @JoinColumn(name = "NumBy_id"),
-            inverseJoinColumns = @JoinColumn(name = "Command_id")
-    )
-    private Set<Command> commands = new HashSet<>();
-
-    @ManyToMany(fetch = FetchType.LAZY,
-            cascade = {
-                    CascadeType.PERSIST,
-                    CascadeType.MERGE
-            })
-    @JoinTable(
-            name = "NumBy_Body",
-            joinColumns = @JoinColumn(name = "NumBy_id"),
-            inverseJoinColumns = @JoinColumn(name = "Body_id")
-    )
-    private Set<Body> bodies = new HashSet<>();
-
-    @ManyToMany(fetch = FetchType.LAZY,
-            cascade = {
-                    CascadeType.PERSIST,
-                    CascadeType.MERGE
-            })
-    @JoinTable(
-            name = "NumBy_Back_Wheel",
-            joinColumns = @JoinColumn(name = "NumBy_id"),
-            inverseJoinColumns = @JoinColumn(name = "BackWheel_id")
-    )
-    private Set<BackWheel> backWheels = new HashSet<>();
+    @ManyToMany
+    private List<Category> categories ;
 
 
 
