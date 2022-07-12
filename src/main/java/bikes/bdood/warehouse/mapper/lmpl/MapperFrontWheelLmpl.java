@@ -1,13 +1,8 @@
 package bikes.bdood.warehouse.mapper.lmpl;
 
-import bikes.bdood.warehouse.entity.Command;
 import bikes.bdood.warehouse.entity.FrontWheel;
-import bikes.bdood.warehouse.entity.NumBy;
-import bikes.bdood.warehouse.mapper.MapperCommand;
 import bikes.bdood.warehouse.mapper.MapperFrontWheel;
-import bikes.bdood.warehouse.model.CommandModel;
 import bikes.bdood.warehouse.model.FrontWheelModel;
-import bikes.bdood.warehouse.model.NumByModel;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.processing.Generated;
@@ -32,27 +27,12 @@ public class MapperFrontWheelLmpl implements MapperFrontWheel {
 
         FrontWheelModel frontWheelModel = new FrontWheelModel();
         frontWheelModel.setId(frontWheel.getId());
-        frontWheelModel.setUsers(frontWheel.getUsers());
         frontWheelModel.setCreate(frontWheel.getCreate());
         frontWheelModel.setUpdate(frontWheel.getUpdate());
-        frontWheelModel.setGearCable(frontWheel.isGearCable());
-        frontWheelModel.setFront_Brake(frontWheel.isFront_Brake());
-        frontWheelModel.setMountingBolt(frontWheel.isMountingBolt());
-        frontWheelModel.setFrontFender(frontWheel.isFrontFender());
-        frontWheelModel.setFlatWasher(frontWheel.isFlatWasher());
-        frontWheelModel.setFrontWheel(frontWheel.isFrontWheel());
-        frontWheelModel.setBarbedWasher(frontWheel.isBarbedWasher());
-        frontWheelModel.setFrontWheelNut(frontWheel.isFrontWheelNut());
-        frontWheelModel.setBreathingNut2(frontWheel.isBreathingNut2());
-        frontWheelModel.setBreathingNut1(frontWheel.isBreathingNut1());
-        frontWheelModel.setFrontRearWheelBearings(frontWheel.isFrontRearWheelBearings());
-        frontWheelModel.setFrontWheelHubShaft(frontWheel.isFrontWheelHubShaft());
-        frontWheelModel.setThousandSpikesFrontBrake(frontWheel.isThousandSpikesFrontBrake());
-        frontWheelModel.setFrontBrakeLeverAdjustmentScrew(frontWheel.isFrontBrakeLeverAdjustmentScrew());
-        frontWheelModel.setFrontBrakeLever(frontWheel.isFrontBrakeLever());
-        frontWheelModel.setFrontBrakePadSpring(frontWheel.isFrontBrakePadSpring());
-        frontWheelModel.setBrakePad(frontWheel.isBrakePad());
-        frontWheelModel.setFrontRimDoor(frontWheel.isFrontRimDoor());
+        frontWheelModel.setUsers(frontWheel.getUsers());
+        frontWheelModel.setABoolean(frontWheel.getABoolean());
+        frontWheelModel.setName(frontWheel.getName());
+        frontWheelModel.setBikesId(frontWheel.getBikesId());
         return frontWheelModel;
     }
 
@@ -64,27 +44,12 @@ public class MapperFrontWheelLmpl implements MapperFrontWheel {
 
         FrontWheel frontWheel = new FrontWheel();
         frontWheel.setId(frontWheelModel.getId());
-        frontWheel.setUsers(frontWheelModel.getUsers());
         frontWheel.setCreate(frontWheelModel.getCreate());
         frontWheel.setUpdate(frontWheelModel.getUpdate());
-        frontWheel.setGearCable(frontWheelModel.isGearCable());
-        frontWheel.setFront_Brake(frontWheelModel.isFront_Brake());
-        frontWheel.setMountingBolt(frontWheelModel.isMountingBolt());
-        frontWheel.setFrontFender(frontWheelModel.isFrontFender());
-        frontWheel.setFlatWasher(frontWheelModel.isFlatWasher());
-        frontWheel.setFrontWheel(frontWheelModel.isFrontWheel());
-        frontWheel.setBarbedWasher(frontWheelModel.isBarbedWasher());
-        frontWheel.setFrontWheelNut(frontWheelModel.isFrontWheelNut());
-        frontWheel.setBreathingNut2(frontWheelModel.isBreathingNut2());
-        frontWheel.setBreathingNut1(frontWheelModel.isBreathingNut1());
-        frontWheel.setFrontRearWheelBearings(frontWheelModel.isFrontRearWheelBearings());
-        frontWheel.setFrontWheelHubShaft(frontWheelModel.isFrontWheelHubShaft());
-        frontWheel.setThousandSpikesFrontBrake(frontWheelModel.isThousandSpikesFrontBrake());
-        frontWheel.setFrontBrakeLeverAdjustmentScrew(frontWheelModel.isFrontBrakeLeverAdjustmentScrew());
-        frontWheel.setFrontBrakeLever(frontWheelModel.isFrontBrakeLever());
-        frontWheel.setFrontBrakePadSpring(frontWheelModel.isFrontBrakePadSpring());
-        frontWheel.setBrakePad(frontWheelModel.isBrakePad());
-        frontWheel.setFrontRimDoor(frontWheelModel.isFrontRimDoor());
+        frontWheel.setUsers(frontWheelModel.getUsers());
+        frontWheel.setABoolean(frontWheelModel.getABoolean());
+        frontWheel.setName(frontWheelModel.getName());
+        frontWheel.setBikesId(frontWheelModel.getBikesId());
         return frontWheel;
     }
 

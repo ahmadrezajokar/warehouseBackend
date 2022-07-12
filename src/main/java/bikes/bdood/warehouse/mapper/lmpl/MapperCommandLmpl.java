@@ -1,13 +1,8 @@
 package bikes.bdood.warehouse.mapper.lmpl;
 
 import bikes.bdood.warehouse.entity.Command;
-import bikes.bdood.warehouse.entity.FrontWheel;
-import bikes.bdood.warehouse.entity.NumBy;
 import bikes.bdood.warehouse.mapper.MapperCommand;
-import bikes.bdood.warehouse.mapper.MapperNumBy;
 import bikes.bdood.warehouse.model.CommandModel;
-import bikes.bdood.warehouse.model.FrontWheelModel;
-import bikes.bdood.warehouse.model.NumByModel;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.processing.Generated;
@@ -32,20 +27,12 @@ public class MapperCommandLmpl implements MapperCommand {
 
         CommandModel commandModel = new CommandModel();
         commandModel.setId(command.getId());
-        commandModel.setCommand(command.isCommand());
         commandModel.setCreate(command.getCreate());
         commandModel.setUpdate(command.getUpdate());
         commandModel.setUsers(command.getUsers());
-        commandModel.setSteeringWheelSpacer(command.isSteeringWheelSpacer());
-        commandModel.setSteeringWheelRetainingScrew(command.isSteeringWheelRetainingScrew());
-        commandModel.setSteeringWheelHolder(command.isSteeringWheelHolder());
-        commandModel.setCattyInstallationScrew(command.isCattyInstallationScrew());
-        commandModel.setCathyPin(command.isCathyPin());
-        commandModel.setCommandBarcodeRivet(command.isCommandBarcodeRivet());
-        commandModel.setCommandBarCodeShield(command.isCommandBarCodeShield());
-        commandModel.setOrderBarcode(command.isOrderBarcode());
-        commandModel.setSteeringMechanism(command.isSteeringMechanism());
-        commandModel.setAlarm(command.isAlarm());
+        commandModel.setABoolean(command.getABoolean());
+        commandModel.setName(command.getName());
+        commandModel.setBikesId(command.getBikesId());
         return commandModel;
     }
 
@@ -57,20 +44,12 @@ public class MapperCommandLmpl implements MapperCommand {
 
         Command command = new Command();
         command.setId(commandModel.getId());
-        command.setCommand(commandModel.isCommand());
         command.setCreate(commandModel.getCreate());
         command.setUpdate(commandModel.getUpdate());
         command.setUsers(commandModel.getUsers());
-        command.setSteeringWheelSpacer(commandModel.isSteeringWheelSpacer());
-        command.setSteeringWheelRetainingScrew(commandModel.isSteeringWheelRetainingScrew());
-        command.setSteeringWheelHolder(commandModel.isSteeringWheelHolder());
-        command.setCattyInstallationScrew(commandModel.isCattyInstallationScrew());
-        command.setCathyPin(commandModel.isCathyPin());
-        command.setCommandBarcodeRivet(commandModel.isCommandBarcodeRivet());
-        command.setCommandBarCodeShield(commandModel.isCommandBarCodeShield());
-        command.setOrderBarcode(commandModel.isOrderBarcode());
-        command.setSteeringMechanism(commandModel.isSteeringMechanism());
-        command.setAlarm(commandModel.isAlarm());
+        command.setABoolean(commandModel.getABoolean());
+        command.setName(commandModel.getName());
+        command.setBikesId(commandModel.getBikesId());
         return command;
     }
 

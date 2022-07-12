@@ -1,5 +1,7 @@
 package bikes.bdood.warehouse.entity;
 
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -18,39 +20,19 @@ import java.util.Set;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
 public class Command {
 
+
     @Id
-    @GeneratedValue
-    private long id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-    @Column(name = "command")
-    private boolean command;
+    private String name;
 
-    @Column(name = "handle_rubber")
-    private boolean handleRubber;
-    @Column(name = "alarm")
-    private boolean alarm;
-    @Column(name = "Steering_mechanism")
-    private boolean SteeringMechanism;
-    @Column(name = "Order_barcode")
-    private boolean OrderBarcode;
-    @Column(name = "Command_bar_code_shield")
-    private boolean CommandBarCodeShield;
-    @Column(name = "Command_barcode_rivet")
-    private boolean CommandBarcodeRivet;
-    @Column(name = "Cathy_pin")
-    private boolean CathyPin;
-    @Column(name = "Brake_wire_adjustment_screw")
-    private boolean BrakeWireAdjustmentScrew;
-    @Column(name = "Catty_installation_screw")
-    private boolean CattyInstallationScrew;
-    @Column(name = "Steering_wheel_holder")
-    private boolean SteeringWheelHolder;
-    @Column(name = "Steering_wheel_retaining_screw")
-    private boolean SteeringWheelRetainingScrew;
-    @Column(name = "steering_wheel_spacer")
-    private boolean steeringWheelSpacer;
+    private Boolean aBoolean;
+
+    private Long bikesId;
 
     @CreationTimestamp
     @Column(name = "create_at")
@@ -60,6 +42,14 @@ public class Command {
     @Column(name = "update_at")
     private LocalDateTime update;
 
-    @ManyToMany(fetch = FetchType.LAZY, mappedBy = "commands")
-    private Set<NumBy> users = new HashSet<>();
+
+    @ManyToMany(
+            fetch = FetchType.LAZY,
+            cascade = {
+                    CascadeType.PERSIST,
+                    CascadeType.MERGE
+            }
+    )
+    @JoinColumn(referencedColumnName = "numberBikes")
+    private Set<Bikes> users = new HashSet<>();
 }

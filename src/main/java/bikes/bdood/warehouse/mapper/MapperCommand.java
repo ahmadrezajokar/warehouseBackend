@@ -2,9 +2,7 @@ package bikes.bdood.warehouse.mapper;
 
 
 import bikes.bdood.warehouse.entity.Command;
-import bikes.bdood.warehouse.entity.NumBy;
 import bikes.bdood.warehouse.model.CommandModel;
-import bikes.bdood.warehouse.model.NumByModel;
 
 import java.util.List;
 

@@ -1,6 +1,8 @@
 package bikes.bdood.warehouse.entity;
 
 
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,26 +21,18 @@ import java.util.Set;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
 public class Stirrup {
 
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "Two_chak_bullet_bowl_nut")
-    private boolean TwoChakBulletBowlNut;
-    @Column(name = "Spindle_shaft_barbed_washer")
-    private boolean SpindleShaftBarbedWasher;
-    @Column(name = "Rail_shot")
-    private boolean RailShot;
-    @Column(name = "ring_nut")
-    private boolean ringNut;
-    @Column(name = "Big_bowl")
-    private boolean BigBowl;
-    @Column(name = "Right_stirrup_toe")
-    private boolean RightStirrupToe;
-    @Column(name = "Left_stirrup_claw")
-    private boolean LeftStirrupClaw;
+    private String name;
+
+    private Boolean aBoolean;
+
+    private Long bikesId;
 
     @CreationTimestamp
     @Column(name = "create_at")
@@ -51,7 +45,11 @@ public class Stirrup {
 
     @ManyToMany(
             fetch = FetchType.LAZY,
-            mappedBy = "stirrups"
+            cascade = {
+                    CascadeType.PERSIST,
+                    CascadeType.MERGE
+            }
     )
-    private Set<NumBy> users = new HashSet<>();
+    @JoinColumn(referencedColumnName = "numberBikes")
+    private Set<Bikes> users = new HashSet<>();
 }

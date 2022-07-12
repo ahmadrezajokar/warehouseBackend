@@ -1,12 +1,16 @@
 package bikes.bdood.warehouse.entity;
 
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.procedure.spi.ParameterRegistrationImplementor;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import javax.persistence.*;
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -16,25 +20,35 @@ import java.util.Set;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
 public class Lock {
 
     @Id
-    @GeneratedValue
-    private long id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
+    private String name;
 
-    @Column(name = "iron_cap_lock")
-    private boolean ironCapLock;
+    private Boolean aBoolean;
 
-    @Column(name = "Three_Hole_Right_Locking_Tab_Retainer")
-    private boolean ThreeHoleRightLockingTabRetainer;
+    private Long bikesId;
 
-    @Column(name = "Two_hole_left_lock_tab_retainer")
-    private boolean TwoHoleLeftLockTabRetainer;
+    @CreationTimestamp
+    @Column(name = "create_at")
+    private LocalDateTime create;
+
+    @UpdateTimestamp
+    @Column(name = "update_at")
+    private LocalDateTime update;
+
 
     @ManyToMany(
             fetch = FetchType.LAZY,
-            mappedBy = "locks"
+            cascade = {
+                    CascadeType.PERSIST,
+                    CascadeType.MERGE
+            }
     )
-    private Set<NumBy> users = new HashSet<>();
+    @JoinColumn(referencedColumnName = "numberBikes")
+    private Set<Bikes> users = new HashSet<>();
 }

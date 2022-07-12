@@ -1,6 +1,7 @@
 package bikes.bdood.warehouse.mapper.lmpl;
 
 import bikes.bdood.warehouse.entity.Saddle;
+import bikes.bdood.warehouse.entity.Stirrup;
 import bikes.bdood.warehouse.mapper.MapperSaddle;
 import bikes.bdood.warehouse.model.SaddleModel;
 import org.springframework.stereotype.Component;
@@ -21,11 +22,35 @@ public class MapperSaddleLmpl implements MapperSaddle {
 
     @Override
     public SaddleModel entityToModel(Saddle saddle) {
+        if (saddle == null){
+            return null;
+        }
+
+        SaddleModel stirrupModel = new SaddleModel();
+        stirrupModel.setId(saddle.getId());
+        stirrupModel.setCreate(saddle.getCreate());
+        stirrupModel.setUpdate(saddle.getUpdate());
+        stirrupModel.setUsers(saddle.getUsers());
+        stirrupModel.setABoolean(saddle.getABoolean());
+        stirrupModel.setName(saddle.getName());
+        stirrupModel.setBikesId(saddle.getBikesId());
+
         return null;
     }
 
     @Override
     public Saddle modelToEntity(SaddleModel saddleModel) {
+        if (saddleModel == null){
+            return null;
+        }
+        Saddle saddle = new Saddle();
+        saddle.setId(saddleModel.getId());
+        saddle.setCreate(saddleModel.getCreate());
+        saddle.setUpdate(saddleModel.getUpdate());
+        saddle.setUsers(saddleModel.getUsers());
+        saddle.setABoolean(saddleModel.getABoolean());
+        saddle.setName(saddleModel.getName());
+        saddle.setBikesId(saddleModel.getBikesId());
         return null;
     }
 

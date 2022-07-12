@@ -28,14 +28,10 @@ public class MapperStirrupLmpl implements MapperStirrup {
         stirrupModel.setId(stirrup.getId());
         stirrupModel.setCreate(stirrup.getCreate());
         stirrupModel.setUpdate(stirrup.getUpdate());
-        stirrupModel.setLeftStirrupClaw(stirrup.isLeftStirrupClaw());
-        stirrupModel.setRightStirrupToe(stirrup.isRightStirrupToe());
-        stirrupModel.setBigBowl(stirrup.isBigBowl());
-        stirrupModel.setRailShot(stirrup.isRailShot());
-        stirrupModel.setRingNut(stirrup.isRingNut());
-        stirrupModel.setSpindleShaftBarbedWasher(stirrup.isSpindleShaftBarbedWasher());
-        stirrupModel.setTwoChakBulletBowlNut(stirrup.isTwoChakBulletBowlNut());
         stirrupModel.setUsers(stirrup.getUsers());
+        stirrupModel.setABoolean(stirrup.getABoolean());
+        stirrupModel.setName(stirrup.getName());
+        stirrupModel.setBikesId(stirrup.getBikesId());
         return stirrupModel;
     }
 
@@ -45,17 +41,13 @@ public class MapperStirrupLmpl implements MapperStirrup {
             return null;
         }
         Stirrup stirrup = new Stirrup();
-        stirrup.setId(stirrupModel.getId());
-        stirrup.setCreate(stirrupModel.getCreate());
-        stirrup.setUpdate(stirrupModel.getUpdate());
-        stirrup.setLeftStirrupClaw(stirrupModel.isLeftStirrupClaw());
-        stirrup.setRightStirrupToe(stirrupModel.isRightStirrupToe());
-        stirrup.setBigBowl(stirrupModel.isBigBowl());
-        stirrup.setRailShot(stirrupModel.isRailShot());
-        stirrup.setRingNut(stirrupModel.isRingNut());
-        stirrup.setSpindleShaftBarbedWasher(stirrupModel.isSpindleShaftBarbedWasher());
-        stirrup.setTwoChakBulletBowlNut(stirrupModel.isTwoChakBulletBowlNut());
-        stirrup.setUsers(stirrupModel.getUsers());
+       stirrup.setId(stirrupModel.getId());
+       stirrup.setCreate(stirrupModel.getCreate());
+       stirrup.setUpdate(stirrupModel.getUpdate());
+       stirrup.setUsers(stirrupModel.getUsers());
+       stirrup.setABoolean(stirrupModel.getABoolean());
+       stirrup.setName(stirrupModel.getName());
+       stirrup.setBikesId(stirrupModel.getBikesId());
         return stirrup;
     }
 

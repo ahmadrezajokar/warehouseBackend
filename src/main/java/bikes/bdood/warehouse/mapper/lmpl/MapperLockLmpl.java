@@ -1,13 +1,8 @@
 package bikes.bdood.warehouse.mapper.lmpl;
 
-import bikes.bdood.warehouse.entity.Body;
 import bikes.bdood.warehouse.entity.Lock;
-import bikes.bdood.warehouse.entity.NumBy;
-import bikes.bdood.warehouse.mapper.MapperBody;
 import bikes.bdood.warehouse.mapper.MapperLock;
-import bikes.bdood.warehouse.model.BodyModel;
 import bikes.bdood.warehouse.model.LockModel;
-import bikes.bdood.warehouse.model.NumByModel;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.processing.Generated;
@@ -32,10 +27,12 @@ public class MapperLockLmpl implements MapperLock {
 
         LockModel lockModel = new LockModel();
         lockModel.setId(lock.getId());
-        lockModel.setIronCapLock(lock.isIronCapLock());
+        lockModel.setCreate(lock.getCreate());
+        lockModel.setUpdate(lock.getUpdate());
         lockModel.setUsers(lock.getUsers());
-        lockModel.setThreeHoleRightLockingTabRetainer(lock.isThreeHoleRightLockingTabRetainer());
-        lockModel.setTwoHoleLeftLockTabRetainer(lock.isTwoHoleLeftLockTabRetainer());
+        lockModel.setABoolean(lock.getABoolean());
+        lockModel.setName(lock.getName());
+        lockModel.setBikesId(lock.getBikesId());
         return lockModel;
     }
 
@@ -46,10 +43,12 @@ public class MapperLockLmpl implements MapperLock {
         }
         Lock lock = new Lock();
         lock.setId(lockModel.getId());
-        lock.setIronCapLock(lockModel.isIronCapLock());
+        lock.setCreate(lockModel.getCreate());
+        lock.setUpdate(lockModel.getUpdate());
         lock.setUsers(lockModel.getUsers());
-        lock.setThreeHoleRightLockingTabRetainer(lockModel.isThreeHoleRightLockingTabRetainer());
-        lock.setTwoHoleLeftLockTabRetainer(lockModel.isTwoHoleLeftLockTabRetainer());
+        lock.setABoolean(lockModel.getABoolean());
+        lock.setName(lockModel.getName());
+        lock.setBikesId(lockModel.getBikesId());
         return lock;
     }
 

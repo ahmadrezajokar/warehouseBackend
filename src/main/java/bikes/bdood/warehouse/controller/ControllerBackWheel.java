@@ -21,7 +21,7 @@ public class ControllerBackWheel {
     }
 
     @PostMapping("/create")
-    public BackWheel getCreate (@RequestBody BackWheel backWheel){
+    public BackWheel create(@RequestBody BackWheel backWheel){
         return serviceBackWheel.Create(backWheel);
     }
 

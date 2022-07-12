@@ -1,13 +1,8 @@
 package bikes.bdood.warehouse.mapper.lmpl;
 
 import bikes.bdood.warehouse.entity.BackWheel;
-import bikes.bdood.warehouse.entity.Body;
-import bikes.bdood.warehouse.entity.NumBy;
 import bikes.bdood.warehouse.mapper.MapperBackWheel;
-import bikes.bdood.warehouse.mapper.MapperBody;
 import bikes.bdood.warehouse.model.BackWheelModel;
-import bikes.bdood.warehouse.model.BodyModel;
-import bikes.bdood.warehouse.model.NumByModel;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.processing.Generated;
@@ -34,25 +29,9 @@ public class MapperBackWheelLmpl implements MapperBackWheel {
         backWheelModel.setCreate(backWheel.getCreate());
         backWheelModel.setUpdate(backWheel.getUpdate());
         backWheelModel.setUsers(backWheel.getUsers());
-        backWheelModel.setRearBrakePadMounting(backWheel.isRearBrakePadMounting());
-        backWheelModel.setRearBrakepadspring(backWheel.isRearBrakepadspring());
-        backWheelModel.setRearBrakeLeverPin(backWheel.isRearBrakeLeverPin());
-        backWheelModel.setRearBrakeLeverRetainingNut(backWheel.isRearBrakeLeverRetainingNut());
-        backWheelModel.setRearBrakeLeverPin(backWheel.isRearBrakeLeverPin());
-        backWheelModel.setRearWheelRim(backWheel.isRearWheelRim());
-        backWheelModel.setRearWheelHubShaft(backWheel.isRearWheelHubShaft());
-        backWheelModel.setRearBreatherNut(backWheel.isRearBreatherNut());
-        backWheelModel.setVertebraBehindLeftBreatherVertebra(backWheel.isVertebraBehindLeftBreatherVertebra());
-        backWheelModel.setVertebraBehindRightBreathingVertebra(backWheel.isVertebraBehindRightBreathingVertebra());
-        backWheelModel.setRearSolar(backWheel.isRearSolar());
-        backWheelModel.setChainTensioner(backWheel.isChainTensioner());
-        backWheelModel.setRearWireHarness(backWheel.isRearWireHarness());
-        backWheelModel.setChainAdjustmentScrew(backWheel.isChainAdjustmentScrew());
-        backWheelModel.setHainAdjustmentNut(backWheel.isHainAdjustmentNut());
-        backWheelModel.setRearBrakeNutWasher(backWheel.isRearBrakeNutWasher());
-        backWheelModel.setRearBrakeReturnSpring(backWheel.isRearBrakeReturnSpring());
-        backWheelModel.setRearWheelNut(backWheel.isRearWheelNut());
-        backWheelModel.setBulkRearBrakeWireCover(backWheel.isBulkRearBrakeWireCover());
+        backWheelModel.setABoolean(backWheel.getABoolean());
+        backWheelModel.setName(backWheel.getName());
+        backWheelModel.setBikesId(backWheel.getBikesId());
         return backWheelModel;
     }
 
@@ -67,25 +46,9 @@ public class MapperBackWheelLmpl implements MapperBackWheel {
         wheelModel.setCreate(backWheelModel.getCreate());
         wheelModel.setUpdate(backWheelModel.getUpdate());
         wheelModel.setUsers(backWheelModel.getUsers());
-        wheelModel.setRearBrakePadMounting(backWheelModel.isRearBrakePadMounting());
-        wheelModel.setRearBrakepadspring(backWheelModel.isRearBrakepadspring());
-        wheelModel.setRearBrakeLeverPin(backWheelModel.isRearBrakeLeverPin());
-        wheelModel.setRearBrakeLeverRetainingNut(backWheelModel.isRearBrakeLeverRetainingNut());
-        wheelModel.setRearBrakeLeverPin(backWheelModel.isRearBrakeLeverPin());
-        wheelModel.setRearWheelRim(backWheelModel.isRearWheelRim());
-        wheelModel.setRearWheelHubShaft(backWheelModel.isRearWheelHubShaft());
-        wheelModel.setRearBreatherNut(backWheelModel.isRearBreatherNut());
-        wheelModel.setVertebraBehindLeftBreatherVertebra(backWheelModel.isVertebraBehindLeftBreatherVertebra());
-        wheelModel.setVertebraBehindRightBreathingVertebra(backWheelModel.isVertebraBehindRightBreathingVertebra());
-        wheelModel.setRearSolar(backWheelModel.isRearSolar());
-        wheelModel.setChainTensioner(backWheelModel.isChainTensioner());
-        wheelModel.setRearWireHarness(backWheelModel.isRearWireHarness());
-        wheelModel.setChainAdjustmentScrew(backWheelModel.isChainAdjustmentScrew());
-        wheelModel.setHainAdjustmentNut(backWheelModel.isHainAdjustmentNut());
-        wheelModel.setRearBrakeNutWasher(backWheelModel.isRearBrakeNutWasher());
-        wheelModel.setRearBrakeReturnSpring(backWheelModel.isRearBrakeReturnSpring());
-        wheelModel.setRearWheelNut(backWheelModel.isRearWheelNut());
-        wheelModel.setBulkRearBrakeWireCover(backWheelModel.isBulkRearBrakeWireCover());
+        wheelModel.setABoolean(backWheelModel.getABoolean());
+        wheelModel.setName(backWheelModel.getName());
+        wheelModel.setBikesId(backWheelModel.getBikesId());
         return wheelModel;
     }
 

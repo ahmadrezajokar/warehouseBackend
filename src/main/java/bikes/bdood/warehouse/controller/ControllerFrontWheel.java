@@ -1,7 +1,6 @@
 package bikes.bdood.warehouse.controller;
 
 import bikes.bdood.warehouse.entity.FrontWheel;
-import bikes.bdood.warehouse.entity.NumBy;
 import bikes.bdood.warehouse.service.ServiceFrontWheel;
 import org.springframework.web.bind.annotation.*;
 

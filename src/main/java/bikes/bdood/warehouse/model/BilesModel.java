@@ -14,6 +14,7 @@ import javax.persistence.*;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 
@@ -21,39 +22,28 @@ import java.util.Set;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class NumByModel implements Serializable {
+public class BilesModel implements Serializable {
 
     @JsonProperty(value = "id")
     private Long id;
-
-    @JsonProperty(value = "db_number_by")
-    private Long numberBy;
-
-    @JsonProperty(value = "locks")
+    @JsonProperty(value = "numberBikes")
+    private Long numberBikes;
+    @JsonProperty(value = "locks" )
     private Set<Lock> locks = new HashSet<>();
-
-    @JsonProperty(value = "frontWheels")
+    @JsonProperty(value = "frontWheels" )
     private Set<FrontWheel> frontWheels = new HashSet<>();
-
-    @JsonProperty(value = "commands")
+    @JsonProperty(value = "commands" )
     private Set<Command> commands = new HashSet<>();
-
-    @JsonProperty(value = "bodies")
-    private Set<Body> bodies = new HashSet<>();
-
-    @JsonProperty(value = "backWheels")
-    private Set<BackWheel> backWheels = new HashSet<>();
-
-    @JsonProperty(value = "stirrups")
+    @JsonProperty(value = "bodies" )
+    private Set<Body> bodies ;
+    @JsonProperty(value = "backWheels" )
+    private Set<BackWheel> backWheels ;
+    @JsonProperty(value = "stirrups" )
     private Set<Stirrup> stirrups = new HashSet<>();
-
-    @JsonProperty(value = "saddles")
+    @JsonProperty(value = "saddles" )
     private Set<Saddle> saddles = new HashSet<>();
-
     @JsonProperty(value = "create_at")
     private LocalDateTime create;
-
     @JsonProperty(value = "update_at")
     private LocalDateTime update;
-
 }

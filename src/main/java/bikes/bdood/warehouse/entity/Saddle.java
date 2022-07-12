@@ -1,6 +1,8 @@
 package bikes.bdood.warehouse.entity;
 
 
+import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,45 +21,18 @@ import java.util.Set;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
 public class Saddle {
 
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "Saddle_grip_holder")
-    private boolean SaddleGripHolder;
-    @Column(name = "saddle_chassis")
-    private boolean saddleChassis;
-    @Column(name = "saddle_nut")
-    private boolean saddlenut;
-    @Column(name = "saddle_bolt")
-    private boolean saddleBolt;
-    @Column(name = "Internal_saddle_clamp_holder")
-    private boolean InternalSaddleClampHolder;
-    @Column(name = "External_saddle_clamp_holder")
-    private boolean ExternalSaddleClampHolder;
-    @Column(name = "Saddle_bar_holder")
-    private boolean SaddleBarHolder;
-    @Column(name = "Saddle_bar_slider")
-    private boolean SaddleBarSlider;
-    @Column(name = "Saddle_lock_body")
-    private boolean SaddleLockBody;
-    @Column(name = "Saddle_lock_handle")
-    private boolean SaddleLockHandle;
-    @Column(name = "Saddle_lock_body_bolt")
-    private boolean SaddleLockBodyBolt;
-    @Column(name = "Saddle_lock_body_nut")
-    private boolean SaddleLockBodyNut;
-    @Column(name = "Saddle_lock_knob_spacer")
-    private boolean SaddleLockknobspacer;
-    @Column(name = "Allen_screw")
-    private boolean AllenScrew;
-    @Column(name = "Saddle_lock_handle_pin")
-    private boolean SaddleLockHandlePin;
-    @Column(name = "Saddle_stiffener")
-    private boolean SaddleStiffener;
+    private String name;
 
+    private Boolean aBoolean;
+
+    private Long bikesId;
 
     @CreationTimestamp
     @Column(name = "create_at")
@@ -68,9 +43,14 @@ public class Saddle {
     private LocalDateTime update;
 
 
+
     @ManyToMany(
             fetch = FetchType.LAZY,
-            mappedBy = "saddles"
+            cascade = {
+                    CascadeType.PERSIST,
+                    CascadeType.MERGE
+            }
     )
-    private Set<NumBy> users = new HashSet<>();
+    @JoinColumn(referencedColumnName = "numberBikes")
+    private Set<Bikes> users = new HashSet<>();
 }

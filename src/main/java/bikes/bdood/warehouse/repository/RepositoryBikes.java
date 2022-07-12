@@ -1,9 +1,9 @@
 package bikes.bdood.warehouse.repository;
 
-import bikes.bdood.warehouse.entity.NumBy;
+import bikes.bdood.warehouse.entity.Bikes;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 @org.springframework.stereotype.Repository
-public interface RepositoryNumBy extends JpaRepository<NumBy,Long> {
+public interface RepositoryBikes extends JpaRepository<Bikes,Long> {
 
 }
