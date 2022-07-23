@@ -30,9 +30,8 @@ public class MapperCommandLmpl implements MapperCommand {
         commandModel.setCreate(command.getCreate());
         commandModel.setUpdate(command.getUpdate());
         commandModel.setUsers(command.getUsers());
-        commandModel.setABoolean(command.getABoolean());
+        commandModel.setAnInt(command.getAnInt());
         commandModel.setName(command.getName());
-        commandModel.setBikesId(command.getBikesId());
         return commandModel;
     }
 
@@ -47,9 +46,8 @@ public class MapperCommandLmpl implements MapperCommand {
         command.setCreate(commandModel.getCreate());
         command.setUpdate(commandModel.getUpdate());
         command.setUsers(commandModel.getUsers());
-        command.setABoolean(commandModel.getABoolean());
+        command.setAnInt(commandModel.getAnInt());
         command.setName(commandModel.getName());
-        command.setBikesId(commandModel.getBikesId());
         return command;
     }
 

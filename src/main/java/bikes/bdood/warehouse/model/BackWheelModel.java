@@ -28,9 +28,7 @@ public class BackWheelModel implements Serializable {
     @JsonProperty(value = "name")
     private String name;
     @JsonProperty(value = "aBoolean")
-    private Boolean aBoolean;
-    @JsonProperty(value = "bikesId")
-    private Long bikesId;
+    private int anInt;
     @JsonProperty(value = "create_at")
     private LocalDateTime create;
     @JsonProperty(value = "update_at")

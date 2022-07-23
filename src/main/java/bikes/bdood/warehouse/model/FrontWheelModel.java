@@ -23,13 +23,11 @@ public class FrontWheelModel implements Serializable {
     @JsonProperty(value = "name")
     private String name;
     @JsonProperty(value = "aBoolean")
-    private Boolean aBoolean;
-    @JsonProperty(value = "bikesId")
-    private Long bikesId;
+    private int anInt;
     @JsonProperty(value = "create_at")
     private LocalDateTime create;
     @JsonProperty(value = "update_at")
     private LocalDateTime update;
     @JsonProperty(value = "users")
-    private Set<Bikes> users = new HashSet<>();
+    private Bikes users;
 }

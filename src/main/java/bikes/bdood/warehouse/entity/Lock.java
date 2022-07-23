@@ -29,9 +29,7 @@ public class Lock {
 
     private String name;
 
-    private Boolean aBoolean;
-
-    private Long bikesId;
+    private int anInt;
 
     @CreationTimestamp
     @Column(name = "create_at")
@@ -41,14 +39,6 @@ public class Lock {
     @Column(name = "update_at")
     private LocalDateTime update;
 
-
-    @ManyToMany(
-            fetch = FetchType.LAZY,
-            cascade = {
-                    CascadeType.PERSIST,
-                    CascadeType.MERGE
-            }
-    )
-    @JoinColumn(referencedColumnName = "numberBikes")
-    private Set<Bikes> users = new HashSet<>();
+    @ManyToOne(fetch = FetchType.EAGER)
+    private Bikes users;
 }

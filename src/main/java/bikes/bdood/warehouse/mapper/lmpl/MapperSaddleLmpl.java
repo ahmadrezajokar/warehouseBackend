@@ -31,10 +31,8 @@ public class MapperSaddleLmpl implements MapperSaddle {
         stirrupModel.setCreate(saddle.getCreate());
         stirrupModel.setUpdate(saddle.getUpdate());
         stirrupModel.setUsers(saddle.getUsers());
-        stirrupModel.setABoolean(saddle.getABoolean());
+        stirrupModel.setAnInt(saddle.getAnInt());
         stirrupModel.setName(saddle.getName());
-        stirrupModel.setBikesId(saddle.getBikesId());
-
         return null;
     }
 
@@ -48,9 +46,8 @@ public class MapperSaddleLmpl implements MapperSaddle {
         saddle.setCreate(saddleModel.getCreate());
         saddle.setUpdate(saddleModel.getUpdate());
         saddle.setUsers(saddleModel.getUsers());
-        saddle.setABoolean(saddleModel.getABoolean());
+        saddle.setAnInt(saddleModel.getAnInt());
         saddle.setName(saddleModel.getName());
-        saddle.setBikesId(saddleModel.getBikesId());
         return null;
     }
 

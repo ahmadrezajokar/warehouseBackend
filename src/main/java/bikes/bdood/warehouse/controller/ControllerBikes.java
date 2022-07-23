@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping(path = "/wareHouse/numBy")
+@RequestMapping(path = "/wareHouse/bikes")
 public class ControllerBikes {
 
     private final ServiceBikes serviceBikes;

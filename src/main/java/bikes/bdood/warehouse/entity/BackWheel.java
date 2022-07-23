@@ -26,16 +26,13 @@ import java.util.Set;
 public class BackWheel {
 
 
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String name;
 
-    private Boolean aBoolean;
-
-    private Long bikesId;
+    private int anInt;
 
     @CreationTimestamp
     @Column(name = "create_at")
@@ -45,8 +42,7 @@ public class BackWheel {
     @Column(name = "update_at")
     private LocalDateTime update;
 
-
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     private Bikes users;
 
 

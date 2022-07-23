@@ -28,6 +28,7 @@ public class MapperBikesLmpl implements MapperBikes {
         bilesModel.setId(bikes.getId());
         bilesModel.setCommands(bikes.getCommands());
         bilesModel.setBodies(bikes.getBodies());
+        bilesModel.setDocument(bikes.getDocument());
         bilesModel.setBackWheels(bikes.getBackWheels());
         bilesModel.setCreate(bikes.getCreate());
         bilesModel.setLocks(bikes.getLocks());
@@ -52,6 +53,7 @@ public class MapperBikesLmpl implements MapperBikes {
         bikes.setFrontWheels(bilesModel.getFrontWheels());
         bikes.setUpdate(bilesModel.getUpdate());
         bikes.setNumberBikes(bilesModel.getNumberBikes());
+        bikes.setDocument(bilesModel.getDocument());
         return bikes;
     }
 

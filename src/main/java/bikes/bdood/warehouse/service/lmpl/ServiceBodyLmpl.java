@@ -6,6 +6,7 @@ import bikes.bdood.warehouse.repository.RepositoryBody;
 import bikes.bdood.warehouse.service.ServiceBody;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -25,5 +26,15 @@ public class ServiceBodyLmpl implements ServiceBody {
 
     public Body Create(Body body) {
         return repositoryBody.save(mapperBody.ModelToEntity(mapperBody.EntityToModel(body)));
+    }
+
+    @Override
+    public List<Body> Creates(List<Body> bodies) {
+        return mapperBody.ModelsToEntities(mapperBody.EntitiesToModels(repositoryBody.saveAll(bodies)));
+    }
+
+    @Override
+    public List<Body> getBody(long id) {
+        return mapperBody.ModelsToEntities(mapperBody.EntitiesToModels(repositoryBody.findAllByUsers(id)));
     }
 }

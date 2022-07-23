@@ -29,9 +29,8 @@ public class MapperBackWheelLmpl implements MapperBackWheel {
         backWheelModel.setCreate(backWheel.getCreate());
         backWheelModel.setUpdate(backWheel.getUpdate());
         backWheelModel.setUsers(backWheel.getUsers());
-        backWheelModel.setABoolean(backWheel.getABoolean());
+        backWheelModel.setAnInt(backWheel.getAnInt());
         backWheelModel.setName(backWheel.getName());
-        backWheelModel.setBikesId(backWheel.getBikesId());
         return backWheelModel;
     }
 
@@ -46,9 +45,8 @@ public class MapperBackWheelLmpl implements MapperBackWheel {
         wheelModel.setCreate(backWheelModel.getCreate());
         wheelModel.setUpdate(backWheelModel.getUpdate());
         wheelModel.setUsers(backWheelModel.getUsers());
-        wheelModel.setABoolean(backWheelModel.getABoolean());
+        wheelModel.setAnInt(backWheelModel.getAnInt());
         wheelModel.setName(backWheelModel.getName());
-        wheelModel.setBikesId(backWheelModel.getBikesId());
         return wheelModel;
     }
 

@@ -32,9 +32,7 @@ public class Body {
 
     private String name;
 
-    private Boolean aBoolean;
-
-    private Long bikesId;
+    private int anInt;
 
     @CreationTimestamp
     @Column(name = "create_at")
@@ -44,7 +42,6 @@ public class Body {
     @Column(name = "update_at")
     private LocalDateTime update;
 
-
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     private Bikes users;
 }

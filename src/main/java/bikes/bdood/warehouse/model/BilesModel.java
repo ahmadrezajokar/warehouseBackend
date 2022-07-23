@@ -28,6 +28,8 @@ public class BilesModel implements Serializable {
     private Long id;
     @JsonProperty(value = "numberBikes")
     private Long numberBikes;
+    @JsonProperty(value = "document")
+    private String document;
     @JsonProperty(value = "locks" )
     private Set<Lock> locks = new HashSet<>();
     @JsonProperty(value = "frontWheels" )
