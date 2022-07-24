@@ -32,9 +32,4 @@ public class ServiceBodyLmpl implements ServiceBody {
     public List<Body> Creates(List<Body> bodies) {
         return mapperBody.ModelsToEntities(mapperBody.EntitiesToModels(repositoryBody.saveAll(bodies)));
     }
-
-    @Override
-    public List<Body> getBody(long id) {
-        return mapperBody.ModelsToEntities(mapperBody.EntitiesToModels(repositoryBody.findAllByUsers(id)));
-    }
 }

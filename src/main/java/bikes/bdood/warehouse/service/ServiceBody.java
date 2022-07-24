@@ -17,5 +17,4 @@ public interface ServiceBody {
 
       List<Body> Creates(List<Body> bodies);
 
-      List<Body> getBody(long id);
 }

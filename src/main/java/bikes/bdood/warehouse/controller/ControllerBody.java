@@ -26,11 +26,6 @@ public class ControllerBody {
         return serviceBody.Create(body);
     }
 
-
-    @RequestMapping(value = "/users/{id}")
-    public List<Body> getUser(@PathVariable long id) {
-        return serviceBody.getBody(id);
-    }
     @PostMapping("/creates")
     public List<Body> creates(@RequestBody List<Body> body) {
         return serviceBody.Creates(body);
