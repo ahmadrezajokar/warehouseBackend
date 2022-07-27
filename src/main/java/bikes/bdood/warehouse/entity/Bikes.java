@@ -29,8 +29,10 @@ public class Bikes {
 
     private Long numberBikes;
 
-    private String document;
+    private String chassisNumber;
 
+    @OneToMany(mappedBy = "users",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
+    private Set<Documents> documents = new HashSet<>();
     @OneToMany(mappedBy = "users",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
     private Set<Lock> locks = new HashSet<>();
     @OneToMany(mappedBy = "users",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)

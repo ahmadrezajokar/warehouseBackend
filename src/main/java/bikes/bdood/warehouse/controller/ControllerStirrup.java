@@ -1,7 +1,6 @@
 package bikes.bdood.warehouse.controller;
 
 import bikes.bdood.warehouse.entity.Stirrup;
-import bikes.bdood.warehouse.service.ServiceBackWheel;
 import bikes.bdood.warehouse.service.ServiceStirrup;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,7 +22,7 @@ public class ControllerStirrup {
     }
 
     @PostMapping("/create")
-    public Stirrup getCreate (@RequestBody Stirrup stirrup){
+    public Stirrup create(@RequestBody Stirrup stirrup){
         return serviceStirrup.Create(stirrup);
     }
 

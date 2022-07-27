@@ -24,7 +24,7 @@ public class BodyModel implements Serializable {
     private Long id;
     @JsonProperty(value = "name")
     private String name;
-    @JsonProperty(value = "aBoolean")
+    @JsonProperty(value = "anInt")
     private int anInt;
     @JsonProperty(value = "create_at")
     private LocalDateTime create;
