@@ -7,14 +7,14 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 
-import javax.persistence.*;
+import javax.persistence.FetchType;
+import javax.persistence.ManyToMany;
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 
@@ -22,7 +22,7 @@ import java.util.Set;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class BilesModel implements Serializable {
+public class BikesModel implements Serializable {
 
     @JsonProperty(value = "id")
     private Long id;
@@ -30,6 +30,7 @@ public class BilesModel implements Serializable {
     private Long numberBikes;
     @JsonProperty(value = "chassisNumber")
     private String chassisNumber;
+
     @JsonProperty(value = "locks" )
     private Set<Lock> locks = new HashSet<>();
     @JsonProperty(value = "frontWheels" )
@@ -44,6 +45,7 @@ public class BilesModel implements Serializable {
     private Set<Stirrup> stirrups = new HashSet<>();
     @JsonProperty(value = "saddles" )
     private Set<Saddle> saddles = new HashSet<>();
+
     @JsonProperty(value = "create_at")
     private LocalDateTime create;
     @JsonProperty(value = "update_at")

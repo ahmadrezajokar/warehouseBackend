@@ -2,7 +2,7 @@ package bikes.bdood.warehouse.mapper;
 
 
 import bikes.bdood.warehouse.entity.Bikes;
-import bikes.bdood.warehouse.model.BilesModel;
+import bikes.bdood.warehouse.model.BikesModel;
 
 import java.util.List;
 
@@ -10,14 +10,14 @@ import java.util.List;
 public interface MapperBikes {
 
 
-    BilesModel numByToNumByModel(Bikes bikes);
+    BikesModel numByToNumByModel(Bikes bikes);
 
-    Bikes numByModelToNumBy(BilesModel bilesModel);
+    Bikes numByModelToNumBy(BikesModel bikesModel);
 
 
-    List<BilesModel> numByToNumByModels(List<Bikes> bikes);
+    List<BikesModel> numByToNumByModels(List<Bikes> bikes);
 
-    List<Bikes> numByModelToNumBys(List<BilesModel> bilesModel);
+    List<Bikes> numByModelToNumBys(List<BikesModel> bikesModel);
 
 
 

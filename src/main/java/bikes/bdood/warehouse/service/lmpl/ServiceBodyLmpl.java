@@ -2,6 +2,7 @@ package bikes.bdood.warehouse.service.lmpl;
 
 import bikes.bdood.warehouse.entity.Body;
 import bikes.bdood.warehouse.mapper.MapperBody;
+import bikes.bdood.warehouse.model.BodyModel;
 import bikes.bdood.warehouse.repository.RepositoryBody;
 import bikes.bdood.warehouse.service.ServiceBody;
 import org.springframework.stereotype.Service;
@@ -29,7 +30,8 @@ public class ServiceBodyLmpl implements ServiceBody {
     }
 
     @Override
-    public List<Body> Creates(List<Body> bodies) {
-        return mapperBody.ModelsToEntities(mapperBody.EntitiesToModels(repositoryBody.saveAll(bodies)));
+    public List<BodyModel> batchCreate(List<BodyModel> bodyModels) {
+        return mapperBody.EntitiesToModels(repositoryBody.saveAll(mapperBody.ModelsToEntities(bodyModels)));
+
     }
 }

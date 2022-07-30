@@ -2,7 +2,7 @@ package bikes.bdood.warehouse.mapper.lmpl;
 
 import bikes.bdood.warehouse.entity.Bikes;
 import bikes.bdood.warehouse.mapper.MapperBikes;
-import bikes.bdood.warehouse.model.BilesModel;
+import bikes.bdood.warehouse.model.BikesModel;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.processing.Generated;
@@ -20,50 +20,50 @@ public class MapperBikesLmpl implements MapperBikes {
 
 
     @Override
-    public BilesModel numByToNumByModel(Bikes bikes) {
+    public BikesModel numByToNumByModel(Bikes bikes) {
         if(bikes == null){
             return null;
         }
-        BilesModel bilesModel = new BilesModel();
-        bilesModel.setId(bikes.getId());
-        bilesModel.setChassisNumber(bikes.getChassisNumber());
-        bilesModel.setCommands(bikes.getCommands());
-        bilesModel.setBodies(bikes.getBodies());
-        bilesModel.setBackWheels(bikes.getBackWheels());
-        bilesModel.setCreate(bikes.getCreate());
-        bilesModel.setLocks(bikes.getLocks());
-        bilesModel.setFrontWheels(bikes.getFrontWheels());
-        bilesModel.setUpdate(bikes.getUpdate());
-        bilesModel.setNumberBikes(bikes.getNumberBikes());
-        return bilesModel;
+        BikesModel bikesModel = new BikesModel();
+        bikesModel.setId(bikes.getId());
+        bikesModel.setChassisNumber(bikes.getChassisNumber());
+        bikesModel.setCommands(bikes.getCommands());
+        bikesModel.setBodies(bikes.getBodies());
+        bikesModel.setBackWheels(bikes.getBackWheels());
+        bikesModel.setCreate(bikes.getCreate());
+        bikesModel.setLocks(bikes.getLocks());
+        bikesModel.setFrontWheels(bikes.getFrontWheels());
+        bikesModel.setUpdate(bikes.getUpdate());
+        bikesModel.setNumberBikes(bikes.getNumberBikes());
+        return bikesModel;
     }
 
     @Override
-    public Bikes numByModelToNumBy(BilesModel bilesModel) {
-        if(bilesModel == null){
+    public Bikes numByModelToNumBy(BikesModel bikesModel) {
+        if(bikesModel == null){
             return null;
         }
         Bikes bikes = new Bikes();
-        bikes.setId(bilesModel.getId());
-        bikes.setChassisNumber(bilesModel.getChassisNumber());
-        bikes.setCommands(bilesModel.getCommands());
-        bikes.setBodies(bilesModel.getBodies());
-        bikes.setCreate(bilesModel.getCreate());
-        bikes.setBackWheels(bilesModel.getBackWheels());
-        bikes.setLocks(bilesModel.getLocks());
-        bikes.setFrontWheels(bilesModel.getFrontWheels());
-        bikes.setUpdate(bilesModel.getUpdate());
-        bikes.setNumberBikes(bilesModel.getNumberBikes());
+        bikes.setId(bikesModel.getId());
+        bikes.setChassisNumber(bikesModel.getChassisNumber());
+        bikes.setCommands(bikesModel.getCommands());
+        bikes.setBodies(bikesModel.getBodies());
+        bikes.setCreate(bikesModel.getCreate());
+        bikes.setBackWheels(bikesModel.getBackWheels());
+        bikes.setLocks(bikesModel.getLocks());
+        bikes.setFrontWheels(bikesModel.getFrontWheels());
+        bikes.setUpdate(bikesModel.getUpdate());
+        bikes.setNumberBikes(bikesModel.getNumberBikes());
         return bikes;
     }
 
     @Override
-    public List<BilesModel> numByToNumByModels(List<Bikes> bikes) {
+    public List<BikesModel> numByToNumByModels(List<Bikes> bikes) {
         if ( bikes == null ) {
             return null;
         }
 
-        List<BilesModel> list = new ArrayList<BilesModel>( bikes.size() );
+        List<BikesModel> list = new ArrayList<BikesModel>( bikes.size() );
         for ( Bikes num : bikes) {
             list.add( numByToNumByModel( num ) );
         }
@@ -72,13 +72,13 @@ public class MapperBikesLmpl implements MapperBikes {
     }
 
     @Override
-    public List<Bikes> numByModelToNumBys(List<BilesModel> bilesModel) {
-        if ( bilesModel == null ) {
+    public List<Bikes> numByModelToNumBys(List<BikesModel> bikesModel) {
+        if ( bikesModel == null ) {
             return null;
         }
 
-        List<Bikes> list = new ArrayList<Bikes>( bilesModel.size() );
-        for ( BilesModel numBy : bilesModel) {
+        List<Bikes> list = new ArrayList<Bikes>( bikesModel.size() );
+        for ( BikesModel numBy : bikesModel) {
             list.add( numByModelToNumBy( numBy ) );
         }
 

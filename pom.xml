@@ -73,6 +73,11 @@
             <artifactId>mapstruct</artifactId>
             <version>1.5.2.Final</version>
         </dependency>
+        <dependency>
+            <groupId>com.github.houbb</groupId>
+            <artifactId>hibernator-valid</artifactId>
+            <version>1.0.0</version>
+        </dependency>
     </dependencies>
 
     <build>

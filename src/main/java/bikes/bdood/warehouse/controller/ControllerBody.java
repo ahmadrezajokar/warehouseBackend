@@ -1,7 +1,10 @@
 package bikes.bdood.warehouse.controller;
 
 import bikes.bdood.warehouse.entity.Body;
+import bikes.bdood.warehouse.entity.RoleToUserForm;
+import bikes.bdood.warehouse.model.BodyModel;
 import bikes.bdood.warehouse.service.ServiceBody;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -26,8 +29,11 @@ public class ControllerBody {
         return serviceBody.Create(body);
     }
 
-    @PostMapping("/creates")
-    public List<Body> creates(@RequestBody List<Body> body) {
-        return serviceBody.Creates(body);
+    @PostMapping("/batchCreate")
+    public List<BodyModel> batchCreate(@RequestBody List<BodyModel> bodyList) {
+        return serviceBody.batchCreate(bodyList);
     }
+
+
+
 }

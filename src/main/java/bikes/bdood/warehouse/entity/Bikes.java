@@ -10,7 +10,6 @@ import org.hibernate.annotations.UpdateTimestamp;
 import javax.persistence.*;
 import java.time.LocalDateTime;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -47,7 +46,6 @@ public class Bikes {
     private Set<Stirrup> stirrups = new HashSet<>();
     @OneToMany(mappedBy = "users",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
     private Set<Saddle> saddles = new HashSet<>();
-
 
     @CreationTimestamp
     @Column(name = "create_at")
