@@ -47,10 +47,10 @@ public class ControllerUser {
         return ResponseEntity.ok().build();
     }
 
-    @PostMapping("/bikes/addToUser")
-    public ResponseEntity<?> addBikesToUser(@RequestBody BikesToUserForm form){
-        serviceUsers.addBikesToUsers(form.getCodeMile(),form.getChassisNumber());
-        return ResponseEntity.ok().build();
-    }
+//    @PostMapping("/bikes/addToUser")
+//    public ResponseEntity<?> addBikesToUser(@RequestBody BikesToUserForm form){
+//        serviceUsers.addBikesToUsers(form.getCodeMile(),form.getChassisNumber());
+//        return ResponseEntity.ok().build();
+//    }
 
 }
