@@ -30,24 +30,25 @@ public class Bikes {
 
     private String chassisNumber;
 
-    @OneToMany(mappedBy = "users",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
     private Set<Documents> documents = new HashSet<>();
-    @OneToMany(mappedBy = "users",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
     private Set<Lock> locks = new HashSet<>();
-    @OneToMany(mappedBy = "users",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
     private Set<FrontWheel> frontWheels = new HashSet<>();
-    @OneToMany(mappedBy = "users",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
     private Set<Command> commands = new HashSet<>();
-    @OneToMany(mappedBy = "users",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
     private Set<Body> bodies = new HashSet<>();
-    @OneToMany(mappedBy = "users",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
     private Set<BackWheel> backWheels = new HashSet<>();
-    @OneToMany(mappedBy = "users",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
     private Set<Stirrup> stirrups = new HashSet<>();
-    @OneToMany(mappedBy = "users",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
     private Set<Saddle> saddles = new HashSet<>();
-    @ManyToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.EAGER)
-    private Set<Users> users = new HashSet<>();
+    @OneToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
+    public Set<Users> users = new HashSet<>();
+
 
     @CreationTimestamp
     @Column(name = "create_at")

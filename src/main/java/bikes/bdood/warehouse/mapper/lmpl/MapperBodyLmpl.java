@@ -28,7 +28,7 @@ public class MapperBodyLmpl implements MapperBody {
         bodyModel.setId(body.getId());
         bodyModel.setCreate(body.getCreate());
         bodyModel.setUpdate(body.getUpdate());
-        bodyModel.setUsers(body.getUsers());
+        bodyModel.setUsers(body.getBikes());
         bodyModel.setAnInt(body.getAnInt());
         bodyModel.setName(body.getName());
         return bodyModel;
@@ -43,7 +43,7 @@ public class MapperBodyLmpl implements MapperBody {
         body.setId(bodyModel.getId());
         body.setCreate(bodyModel.getCreate());
         body.setUpdate(bodyModel.getUpdate());
-        body.setUsers(bodyModel.getUsers());
+        body.setBikes(bodyModel.getUsers());
         body.setAnInt(bodyModel.getAnInt());
         body.setName(bodyModel.getName());
         return body;

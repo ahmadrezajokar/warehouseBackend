@@ -39,7 +39,6 @@ public class Users {
 
     @ManyToMany(fetch = FetchType.EAGER)
     private Collection<Roles> roles = new ArrayList<>();
-
-    @ManyToMany(fetch = FetchType.EAGER)
-    public Set<Bikes> bikes = new HashSet<>();
+    @ManyToOne(fetch = FetchType.EAGER)
+    private Bikes bikes;
 }

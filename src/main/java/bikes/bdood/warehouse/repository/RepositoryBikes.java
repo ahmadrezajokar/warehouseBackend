@@ -8,4 +8,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface RepositoryBikes extends JpaRepository<Bikes,Long> {
 
     Bikes findByChassisNumber (String chassisNumber);
+
+    Bikes findByBodies (String bodies);
 }

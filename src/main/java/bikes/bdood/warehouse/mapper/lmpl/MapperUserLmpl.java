@@ -33,6 +33,7 @@ public class MapperUserLmpl implements MapperUser {
         userModel.setPassword(userS.getPassword());
         userModel.setIEMI(userS.getIEMI());
         userModel.setRoles(userS.getRoles());
+        userModel.setBikes(userS.getBikes());
         return userModel;
     }
 
@@ -50,6 +51,7 @@ public class MapperUserLmpl implements MapperUser {
         users.setPassword(userModel.getPassword());
         users.setIEMI(userModel.getIEMI());
         users.setRoles(userModel.getRoles());
+        users.setBikes(userModel.getBikes());
         return users;
     }
 

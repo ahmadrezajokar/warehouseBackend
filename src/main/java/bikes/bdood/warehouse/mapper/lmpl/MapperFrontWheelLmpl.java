@@ -29,7 +29,7 @@ public class MapperFrontWheelLmpl implements MapperFrontWheel {
         frontWheelModel.setId(frontWheel.getId());
         frontWheelModel.setCreate(frontWheel.getCreate());
         frontWheelModel.setUpdate(frontWheel.getUpdate());
-        frontWheelModel.setUsers(frontWheel.getUsers());
+        frontWheelModel.setUsers(frontWheel.getBikes());
         frontWheelModel.setAnInt(frontWheel.getAnInt());
         frontWheelModel.setName(frontWheel.getName());
         return frontWheelModel;
@@ -45,7 +45,7 @@ public class MapperFrontWheelLmpl implements MapperFrontWheel {
         frontWheel.setId(frontWheelModel.getId());
         frontWheel.setCreate(frontWheelModel.getCreate());
         frontWheel.setUpdate(frontWheelModel.getUpdate());
-        frontWheel.setUsers(frontWheelModel.getUsers());
+        frontWheel.setBikes(frontWheelModel.getUsers());
         frontWheel.setAnInt(frontWheelModel.getAnInt());
         frontWheel.setName(frontWheelModel.getName());
         return frontWheel;

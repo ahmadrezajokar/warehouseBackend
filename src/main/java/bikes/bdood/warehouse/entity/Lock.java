@@ -40,5 +40,5 @@ public class Lock {
     private LocalDateTime update;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    private Bikes users;
+    private Bikes bikes;
 }

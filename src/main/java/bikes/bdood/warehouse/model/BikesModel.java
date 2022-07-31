@@ -8,8 +8,10 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import javax.persistence.CascadeType;
 import javax.persistence.FetchType;
 import javax.persistence.ManyToMany;
+import javax.persistence.OneToMany;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -30,7 +32,6 @@ public class BikesModel implements Serializable {
     private Long numberBikes;
     @JsonProperty(value = "chassisNumber")
     private String chassisNumber;
-
     @JsonProperty(value = "locks" )
     private Set<Lock> locks = new HashSet<>();
     @JsonProperty(value = "frontWheels" )
@@ -45,7 +46,8 @@ public class BikesModel implements Serializable {
     private Set<Stirrup> stirrups = new HashSet<>();
     @JsonProperty(value = "saddles" )
     private Set<Saddle> saddles = new HashSet<>();
-
+    @JsonProperty(value = "users")
+    public Set<Users> users = new HashSet<>();
     @JsonProperty(value = "create_at")
     private LocalDateTime create;
     @JsonProperty(value = "update_at")

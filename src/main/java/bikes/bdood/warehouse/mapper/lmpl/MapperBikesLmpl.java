@@ -33,6 +33,7 @@ public class MapperBikesLmpl implements MapperBikes {
         bikesModel.setCreate(bikes.getCreate());
         bikesModel.setLocks(bikes.getLocks());
         bikesModel.setFrontWheels(bikes.getFrontWheels());
+        bikesModel.setUsers(bikes.getUsers());
         bikesModel.setUpdate(bikes.getUpdate());
         bikesModel.setNumberBikes(bikes.getNumberBikes());
         return bikesModel;
@@ -52,6 +53,7 @@ public class MapperBikesLmpl implements MapperBikes {
         bikes.setBackWheels(bikesModel.getBackWheels());
         bikes.setLocks(bikesModel.getLocks());
         bikes.setFrontWheels(bikesModel.getFrontWheels());
+        bikes.setUsers(bikesModel.getUsers());
         bikes.setUpdate(bikesModel.getUpdate());
         bikes.setNumberBikes(bikesModel.getNumberBikes());
         return bikes;

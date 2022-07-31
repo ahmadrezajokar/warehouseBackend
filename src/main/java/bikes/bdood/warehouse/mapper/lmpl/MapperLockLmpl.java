@@ -29,7 +29,7 @@ public class MapperLockLmpl implements MapperLock {
         lockModel.setId(lock.getId());
         lockModel.setCreate(lock.getCreate());
         lockModel.setUpdate(lock.getUpdate());
-        lockModel.setUsers(lock.getUsers());
+        lockModel.setUsers(lock.getBikes());
         lockModel.setAnInt(lock.getAnInt());
         lockModel.setName(lock.getName());
         return lockModel;
@@ -44,7 +44,7 @@ public class MapperLockLmpl implements MapperLock {
         lock.setId(lockModel.getId());
         lock.setCreate(lockModel.getCreate());
         lock.setUpdate(lockModel.getUpdate());
-        lock.setUsers(lockModel.getUsers());
+        lock.setBikes(lockModel.getUsers());
         lock.setAnInt(lockModel.getAnInt());
         lock.setName(lockModel.getName());
         return lock;

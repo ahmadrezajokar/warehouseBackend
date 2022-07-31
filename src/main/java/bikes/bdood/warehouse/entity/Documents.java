@@ -38,5 +38,5 @@ public class Documents {
     private LocalDateTime update;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    private Bikes users;
+    private Bikes bikes;
 }
