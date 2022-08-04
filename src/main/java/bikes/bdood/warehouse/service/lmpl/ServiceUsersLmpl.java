@@ -41,8 +41,14 @@ public class ServiceUsersLmpl implements ServiceUsers {
       repositoryUser.deleteById(aLong);
     }
 
-    public Users update(Long id, Users users) {
-        Users users1 = repositoryUser.findById(id).orElseThrow();
+    @Override
+    public List<Users> getcodemili(String codemili) {
+        return mapperUser.ModelsToEntities(mapperUser.EntitiesToModels(repositoryUser.findByCodeMili(codemili)));
+    }
+
+
+    public Users update(String codemili, Users users) {
+        Users users1 = repositoryUser.findUsersByCodeMili(codemili);
         users1.setName(users.getName());
         users1.setLastName(users.getLastName());
         users1.setCodeMili(users.getCodeMili());
@@ -54,7 +60,7 @@ public class ServiceUsersLmpl implements ServiceUsers {
 
     @Override
     public void addRoleToUsers(String codemili, String roleName) {
-        Users users = repositoryUser.findByCodeMili(codemili);
+        Users users = repositoryUser.findByName(codemili);
         Roles roles = repositoryRole.findByName(roleName);
         users.getRoles().add(roles);
     }

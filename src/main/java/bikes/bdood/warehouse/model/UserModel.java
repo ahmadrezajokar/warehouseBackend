@@ -37,8 +37,10 @@ public class UserModel implements Serializable {
     private String iEMI;
     @JsonProperty(value = "password")
     private String password;
+    @JsonProperty(value = "numberSaveBikes")
+    private int numberSaveBikes;
     @JsonProperty(value = "roles")
     private Collection<Roles> roles = new ArrayList<>();
     @JsonProperty(value = "bikes")
-    private Bikes bikes;
+    public Set<Bikes> bikes = new HashSet<>();
 }

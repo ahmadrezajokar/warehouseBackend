@@ -34,7 +34,24 @@ public class ServiceBikesLmpl implements ServiceBikes {
         return repositoryBikes.save(mapperBikes.numByModelToNumBy(mapperBikes.numByToNumByModel(bikes)));
     }
 
+    public void deleteUser(Long aLong) {
+        repositoryBikes.deleteById(aLong);
+    }
 
+    public Bikes update(Long id, Bikes bikes) {
+        Bikes bikes1 = repositoryBikes.findById(id).orElseThrow();
+        bikes1.setChassisNumber(bikes.getChassisNumber());
+        bikes1.setCommands(bikes.getCommands());
+        bikes1.setBodies(bikes.getBodies());
+        bikes1.setCreate(bikes.getCreate());
+        bikes1.setBackWheels(bikes.getBackWheels());
+        bikes1.setLocks(bikes.getLocks());
+        bikes1.setFrontWheels(bikes.getFrontWheels());
+        bikes1.setUsers(bikes.getUsers());
+        bikes1.setUpdate(bikes.getUpdate());
+        bikes1.setNumberBikes(bikes.getNumberBikes());
+        return repositoryBikes.save(bikes1);
+    }
 
 
 }

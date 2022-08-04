@@ -4,8 +4,10 @@ package bikes.bdood.warehouse.service;
 
 
 
+import bikes.bdood.warehouse.entity.BackWheel;
 import bikes.bdood.warehouse.entity.Lock;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -14,4 +16,9 @@ public interface ServiceLock {
 
       List<Lock> getData();
       Lock Create(Lock lock);
+
+      @Transactional
+      Lock update(Long id, Lock lock);
+
+      void delete(Long id);
 }

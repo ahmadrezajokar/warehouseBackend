@@ -1,5 +1,6 @@
 package bikes.bdood.warehouse.service.lmpl;
 
+import bikes.bdood.warehouse.entity.Body;
 import bikes.bdood.warehouse.entity.Stirrup;
 import bikes.bdood.warehouse.mapper.MapperStirrup;
 import bikes.bdood.warehouse.repository.RepositoryStirrup;
@@ -25,5 +26,19 @@ public class ServiceStirrupLmpl implements ServiceStirrup {
 
     public Stirrup Create(Stirrup stirrup) {
         return mapperStirrup.ModelToEntity(mapperStirrup.entityToModel(repositoryStirrup.save(stirrup)));
+    }
+
+    public void delete(Long aLong) {
+        repositoryStirrup.deleteById(aLong);
+    }
+
+    public Stirrup update(Long id, Stirrup stirrup) {
+        Stirrup stirrup1 = repositoryStirrup.findById(id).orElseThrow();
+        stirrup1.setCreate(stirrup.getCreate());
+        stirrup1.setUpdate(stirrup.getUpdate());
+        stirrup1.setBikes(stirrup.getBikes());
+        stirrup1.setAnInt(stirrup.getAnInt());
+        stirrup1.setName(stirrup.getName());
+        return repositoryStirrup.save(stirrup1);
     }
 }

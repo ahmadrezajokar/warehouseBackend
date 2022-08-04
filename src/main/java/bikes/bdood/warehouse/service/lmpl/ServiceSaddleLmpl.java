@@ -1,5 +1,6 @@
 package bikes.bdood.warehouse.service.lmpl;
 
+import bikes.bdood.warehouse.entity.Body;
 import bikes.bdood.warehouse.entity.Saddle;
 import bikes.bdood.warehouse.mapper.MapperSaddle;
 import bikes.bdood.warehouse.repository.RepositorySaddle;
@@ -25,5 +26,19 @@ public class ServiceSaddleLmpl implements ServiceSaddle {
 
     public Saddle Create(Saddle saddle) {
         return mapperSaddle.modelToEntity(mapperSaddle.entityToModel(repositorySaddle.save(saddle)));
+    }
+
+    public void delete(Long aLong) {
+        repositorySaddle.deleteById(aLong);
+    }
+
+    public Saddle update(Long id, Saddle saddle) {
+        Saddle saddle1 = repositorySaddle.findById(id).orElseThrow();
+        saddle1.setCreate(saddle.getCreate());
+        saddle1.setUpdate(saddle.getUpdate());
+        saddle1.setBikes(saddle.getBikes());
+        saddle1.setAnInt(saddle.getAnInt());
+        saddle1.setName(saddle.getName());
+        return repositorySaddle.save(saddle1);
     }
 }

@@ -1,5 +1,6 @@
 package bikes.bdood.warehouse.service.lmpl;
 
+import bikes.bdood.warehouse.entity.Body;
 import bikes.bdood.warehouse.entity.FrontWheel;
 import bikes.bdood.warehouse.mapper.MapperFrontWheel;
 import bikes.bdood.warehouse.repository.RepositoryFrontWheel;
@@ -26,5 +27,19 @@ public class ServiceFrontWheelLmpl implements ServiceFrontWheel {
 
     public FrontWheel Create(FrontWheel front) {
         return repositoryFrontWheel.save(mapperFrontWheel.ModelToEntity(mapperFrontWheel.EntityToModel(front)));
+    }
+
+    public void delete(Long aLong) {
+        repositoryFrontWheel.deleteById(aLong);
+    }
+
+    public FrontWheel update(Long id, FrontWheel frontWheel) {
+        FrontWheel frontWheel1 = repositoryFrontWheel.findById(id).orElseThrow();
+        frontWheel1.setCreate(frontWheel.getCreate());
+        frontWheel1.setUpdate(frontWheel.getUpdate());
+        frontWheel1.setBikes(frontWheel.getBikes());
+        frontWheel1.setAnInt(frontWheel.getAnInt());
+        frontWheel1.setName(frontWheel.getName());
+        return repositoryFrontWheel.save(frontWheel1);
     }
 }

@@ -4,7 +4,9 @@ package bikes.bdood.warehouse.service;
 
 
 import bikes.bdood.warehouse.entity.BackWheel;
+import bikes.bdood.warehouse.entity.Body;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -13,4 +15,10 @@ public interface ServiceBackWheel {
 
       List<BackWheel> getData();
       BackWheel Create(BackWheel backWheel);
+
+      @Transactional
+      BackWheel update(Long id, BackWheel backWheel);
+
+      void delete(Long id);
+
 }

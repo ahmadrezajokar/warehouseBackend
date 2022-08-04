@@ -1,5 +1,6 @@
 package bikes.bdood.warehouse.controller;
 
+import bikes.bdood.warehouse.entity.BackWheel;
 import bikes.bdood.warehouse.entity.Lock;
 import bikes.bdood.warehouse.service.ServiceLock;
 import org.springframework.web.bind.annotation.*;
@@ -25,5 +26,16 @@ public class ControllerLock {
         return serviceLock.Create(lock);
     }
 
+
+    @PostMapping("/update/{id}")
+    public Lock update(@PathVariable("id") Long id,
+                            @RequestBody Lock lock) {
+        return serviceLock.update(id,lock);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public void delete(@PathVariable("id") Long id) {
+        serviceLock.delete(id);
+    }
 
 }

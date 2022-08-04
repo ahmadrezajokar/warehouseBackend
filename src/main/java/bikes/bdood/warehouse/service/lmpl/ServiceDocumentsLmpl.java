@@ -1,5 +1,7 @@
 package bikes.bdood.warehouse.service.lmpl;
 
+import bikes.bdood.warehouse.entity.Body;
+import bikes.bdood.warehouse.entity.Command;
 import bikes.bdood.warehouse.entity.Documents;
 import bikes.bdood.warehouse.mapper.MapperDocuments;
 import bikes.bdood.warehouse.repository.RepositoryBackWheel;
@@ -28,4 +30,16 @@ public class ServiceDocumentsLmpl implements ServiceDocuments {
         return mapperDocuments.ModelToEntity(mapperDocuments.entityToModel(repositoryDocuments.save(documents)));
     }
 
+    public void delete(Long aLong) {
+        repositoryDocuments.deleteById(aLong);
+    }
+
+    public Documents update(Long id, Documents documents) {
+        Documents documents1 = repositoryDocuments.findById(id).orElseThrow();
+        documents1.setText(documents.getText());
+        documents1.setCreate(documents.getCreate());
+        documents1.setUpdate(documents.getUpdate());
+        documents1.setBikes(documents.getBikes());
+        return repositoryDocuments.save(documents1);
+    }
 }

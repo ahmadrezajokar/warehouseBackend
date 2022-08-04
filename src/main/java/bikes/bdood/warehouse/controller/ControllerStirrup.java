@@ -1,5 +1,6 @@
 package bikes.bdood.warehouse.controller;
 
+import bikes.bdood.warehouse.entity.BackWheel;
 import bikes.bdood.warehouse.entity.Stirrup;
 import bikes.bdood.warehouse.service.ServiceStirrup;
 import org.springframework.web.bind.annotation.*;
@@ -26,5 +27,15 @@ public class ControllerStirrup {
         return serviceStirrup.Create(stirrup);
     }
 
+    @PostMapping("/update/{id}")
+    public Stirrup update(@PathVariable("id") Long id,
+                            @RequestBody Stirrup stirrup) {
+        return serviceStirrup.update(id,stirrup);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public void delete(@PathVariable("id") Long id) {
+        serviceStirrup.delete(id);
+    }
 
 }

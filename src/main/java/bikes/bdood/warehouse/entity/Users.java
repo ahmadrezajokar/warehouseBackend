@@ -7,8 +7,11 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import javax.persistence.*;
+import java.time.LocalDateTime;
 import java.util.*;
 
 
@@ -31,14 +34,26 @@ public class Users {
 
     private String codeMili;
 
-    private String iEMI;
+    @Column(name = "iemi")
+    private String IEMI;
 
     private String phone;
 
     private String password;
 
+    private int numberSaveBikes;
+
     @ManyToMany(fetch = FetchType.EAGER)
     private Collection<Roles> roles = new ArrayList<>();
-    @ManyToOne(fetch = FetchType.EAGER)
-    private Bikes bikes;
+
+    @OneToMany(mappedBy = "users",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
+    public Set<Bikes> bikes = new HashSet<>();
+
+    @CreationTimestamp
+    @Column(name = "create_at")
+    private LocalDateTime create;
+
+    @UpdateTimestamp
+    @Column(name = "update_at")
+    private LocalDateTime update;
 }

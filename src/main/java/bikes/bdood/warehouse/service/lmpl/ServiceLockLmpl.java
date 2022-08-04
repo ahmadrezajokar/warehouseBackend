@@ -1,5 +1,6 @@
 package bikes.bdood.warehouse.service.lmpl;
 
+import bikes.bdood.warehouse.entity.Body;
 import bikes.bdood.warehouse.entity.Lock;
 import bikes.bdood.warehouse.mapper.MapperLock;
 import bikes.bdood.warehouse.repository.RepositoryLock;
@@ -25,5 +26,18 @@ public class ServiceLockLmpl implements ServiceLock {
 
     public Lock Create(Lock lock) {
         return mapperLock.ModelToEntity(mapperLock.entityToModel(repositoryLock.save(lock)));
+    }
+    public void delete(Long aLong) {
+        repositoryLock.deleteById(aLong);
+    }
+
+    public Lock update(Long id, Lock Lock) {
+        Lock lock1 = repositoryLock.findById(id).orElseThrow();
+        lock1.setCreate(Lock.getCreate());
+        lock1.setUpdate(Lock.getUpdate());
+        lock1.setBikes(Lock.getBikes());
+        lock1.setAnInt(Lock.getAnInt());
+        lock1.setName(Lock.getName());
+        return repositoryLock.save(lock1);
     }
 }

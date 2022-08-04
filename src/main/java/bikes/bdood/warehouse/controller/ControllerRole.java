@@ -28,8 +28,8 @@ public class ControllerRole {
 
 
     @PostMapping("/update/{id}")
-    public Roles updateUser(@PathVariable("id") Long id,
-                            @RequestBody Roles roles) {
+    public Roles update(@PathVariable("id") Long id,
+                        @RequestBody Roles roles) {
         return serviceRoles.update(id, roles);
     }
 

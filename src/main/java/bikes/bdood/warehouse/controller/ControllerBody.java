@@ -1,10 +1,8 @@
 package bikes.bdood.warehouse.controller;
 
 import bikes.bdood.warehouse.entity.Body;
-import bikes.bdood.warehouse.entity.RoleToUserForm;
 import bikes.bdood.warehouse.model.BodyModel;
 import bikes.bdood.warehouse.service.ServiceBody;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -34,6 +32,15 @@ public class ControllerBody {
         return serviceBody.batchCreate(bodyList);
     }
 
+    @PostMapping("/update/{id}")
+    public Body update(@PathVariable("id") Long id,
+                            @RequestBody Body body) {
+        return serviceBody.update(id,body);
+    }
 
+    @DeleteMapping("/delete/{id}")
+    public void delete(@PathVariable("id") Long id) {
+        serviceBody.delete(id);
+    }
 
 }

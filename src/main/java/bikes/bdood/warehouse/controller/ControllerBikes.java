@@ -2,10 +2,7 @@ package bikes.bdood.warehouse.controller;
 
 
 import bikes.bdood.warehouse.entity.Bikes;
-import bikes.bdood.warehouse.entity.BikesToUserForm;
-import bikes.bdood.warehouse.entity.RoleToUserForm;
 import bikes.bdood.warehouse.service.ServiceBikes;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -29,6 +26,17 @@ public class ControllerBikes {
     @PostMapping("/create")
     public Bikes getCreate(@RequestBody Bikes bikes) {
         return serviceBikes.Create(bikes);
+    }
+
+    @PostMapping("/update/{id}")
+    public Bikes update(@PathVariable("id") Long id,
+                        @RequestBody Bikes bikes) {
+        return serviceBikes.update(id,bikes);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public void delete(@PathVariable("id") Long id) {
+        serviceBikes.deleteUser(id);
     }
 
 

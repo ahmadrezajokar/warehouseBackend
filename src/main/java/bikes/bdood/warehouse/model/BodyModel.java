@@ -10,9 +10,6 @@ import lombok.Setter;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
 
 @Getter
 @Setter
@@ -31,6 +28,6 @@ public class BodyModel implements Serializable {
     @JsonProperty(value = "update_at")
     private LocalDateTime update;
     @JsonProperty(value = "users")
-    private Bikes users ;
+    private Bikes bikes;
 
 }

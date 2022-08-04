@@ -46,9 +46,10 @@ public class Bikes {
     private Set<Stirrup> stirrups = new HashSet<>();
     @OneToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
     private Set<Saddle> saddles = new HashSet<>();
-    @OneToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
-    public Set<Users> users = new HashSet<>();
 
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    private Users users;
 
     @CreationTimestamp
     @Column(name = "create_at")

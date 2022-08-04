@@ -1,5 +1,6 @@
 package bikes.bdood.warehouse.controller;
 
+import bikes.bdood.warehouse.entity.BackWheel;
 import bikes.bdood.warehouse.entity.Command;
 import bikes.bdood.warehouse.service.ServiceCommand;
 import org.springframework.web.bind.annotation.*;
@@ -26,4 +27,14 @@ public class ControllerCommand {
         return serviceCommand.Create(command);
     }
 
+    @PostMapping("/update/{id}")
+    public Command update(@PathVariable("id") Long id,
+                            @RequestBody Command command) {
+        return serviceCommand.update(id,command);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public void delete(@PathVariable("id") Long id) {
+        serviceCommand.delete(id);
+    }
 }

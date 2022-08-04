@@ -1,5 +1,6 @@
 package bikes.bdood.warehouse.service.lmpl;
 
+import bikes.bdood.warehouse.entity.Bikes;
 import bikes.bdood.warehouse.entity.Body;
 import bikes.bdood.warehouse.mapper.MapperBody;
 import bikes.bdood.warehouse.model.BodyModel;
@@ -33,5 +34,21 @@ public class ServiceBodyLmpl implements ServiceBody {
     public List<BodyModel> batchCreate(List<BodyModel> bodyModels) {
         return mapperBody.EntitiesToModels(repositoryBody.saveAll(mapperBody.ModelsToEntities(bodyModels)));
 
+    }
+
+
+    public void delete(Long aLong) {
+        repositoryBody.deleteById(aLong);
+    }
+
+    public Body update(Long id, Body body) {
+        Body body1 = repositoryBody.findById(id).orElseThrow();
+        body1.setId(body.getId());
+        body1.setCreate(body.getCreate());
+        body1.setUpdate(body.getUpdate());
+        body1.setBikes(body.getBikes());
+        body1.setAnInt(body.getAnInt());
+        body1.setName(body.getName());
+        return repositoryBody.save(body1);
     }
 }

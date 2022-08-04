@@ -34,14 +34,16 @@ public class MapperUserLmpl implements MapperUser {
         userModel.setIEMI(userS.getIEMI());
         userModel.setRoles(userS.getRoles());
         userModel.setBikes(userS.getBikes());
+        userModel.setNumberSaveBikes(userS.getNumberSaveBikes());
         return userModel;
     }
 
     @Override
     public Users ModelToEntity(UserModel userModel) {
-        if(userModel == null){
+        if(userModel == null) {
             return null;
         }
+
         Users users = new Users();
         users.setId(userModel.getId());
         users.setCodeMili(userModel.getCodeMili());
@@ -52,7 +54,10 @@ public class MapperUserLmpl implements MapperUser {
         users.setIEMI(userModel.getIEMI());
         users.setRoles(userModel.getRoles());
         users.setBikes(userModel.getBikes());
+        users.setNumberSaveBikes(userModel.getNumberSaveBikes());
+
         return users;
+
     }
 
     @Override

@@ -27,5 +27,15 @@ public class ControllerDocuments {
         return serviceDocuments.Create(documents);
     }
 
+    @PostMapping("/update/{id}")
+    public Documents update(@PathVariable("id") Long id,
+                            @RequestBody Documents documents) {
+        return serviceDocuments.update(id,documents);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public void delete(@PathVariable("id") Long id) {
+        serviceDocuments.delete(id);
+    }
 
 }

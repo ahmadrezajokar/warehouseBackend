@@ -1,5 +1,6 @@
 package bikes.bdood.warehouse.controller;
 
+import bikes.bdood.warehouse.entity.BackWheel;
 import bikes.bdood.warehouse.entity.FrontWheel;
 import bikes.bdood.warehouse.service.ServiceFrontWheel;
 import org.springframework.web.bind.annotation.*;
@@ -24,6 +25,17 @@ public class ControllerFrontWheel {
     @PostMapping("/create")
     public FrontWheel getCreate(@RequestBody FrontWheel frontWheel) {
         return serviceFrontWheel.Create(frontWheel);
+    }
+
+    @PostMapping("/update/{id}")
+    public FrontWheel update(@PathVariable("id") Long id,
+                            @RequestBody FrontWheel frontWheel) {
+        return serviceFrontWheel.update(id,frontWheel);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public void delete(@PathVariable("id") Long id) {
+        serviceFrontWheel.delete(id);
     }
 
 }

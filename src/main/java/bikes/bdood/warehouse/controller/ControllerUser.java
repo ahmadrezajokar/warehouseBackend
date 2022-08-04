@@ -30,10 +30,10 @@ public class ControllerUser {
         return serviceUsers.create(userS);
     }
 
-    @PostMapping("/update/{id}")
-    public Users updateUser(@PathVariable("id") Long id,
-                            @RequestBody Users users) {
-        return serviceUsers.update(id,users);
+    @PostMapping("/update/{codeMili}")
+    public Users updateUser(@RequestBody Users users,
+                            @PathVariable("codeMili") String codemili) {
+        return serviceUsers.update(codemili,users);
     }
 
     @DeleteMapping("/delete/{id}")
@@ -47,10 +47,9 @@ public class ControllerUser {
         return ResponseEntity.ok().build();
     }
 
-//    @PostMapping("/bikes/addToUser")
-//    public ResponseEntity<?> addBikesToUser(@RequestBody BikesToUserForm form){
-//        serviceUsers.addBikesToUsers(form.getCodeMile(),form.getChassisNumber());
-//        return ResponseEntity.ok().build();
-//    }
+    @GetMapping("/get/{codeMili}")
+    public List<Users> getByCodeMili(@PathVariable("codeMili") String s){
+        return serviceUsers.getcodemili(s);
+    }
 
 }
