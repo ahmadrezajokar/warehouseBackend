@@ -5,6 +5,8 @@ package bikes.bdood.warehouse.service;
 
 import bikes.bdood.warehouse.entity.BackWheel;
 import bikes.bdood.warehouse.entity.Body;
+import bikes.bdood.warehouse.model.BackWheelModel;
+import bikes.bdood.warehouse.model.BodyModel;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,4 +23,5 @@ public interface ServiceBackWheel {
 
       void delete(Long id);
 
+      List<BackWheelModel> batchCreate(List<BackWheelModel> backWheelModels);
 }

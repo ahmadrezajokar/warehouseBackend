@@ -2,6 +2,7 @@ package bikes.bdood.warehouse.controller;
 
 import bikes.bdood.warehouse.entity.BackWheel;
 import bikes.bdood.warehouse.entity.Documents;
+import bikes.bdood.warehouse.model.CommandModel;
 import bikes.bdood.warehouse.service.ServiceBackWheel;
 import bikes.bdood.warehouse.service.ServiceDocuments;
 import org.springframework.web.bind.annotation.*;
@@ -32,6 +33,7 @@ public class ControllerDocuments {
                             @RequestBody Documents documents) {
         return serviceDocuments.update(id,documents);
     }
+
 
     @DeleteMapping("/delete/{id}")
     public void delete(@PathVariable("id") Long id) {

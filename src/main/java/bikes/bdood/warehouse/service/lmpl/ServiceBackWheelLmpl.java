@@ -3,6 +3,7 @@ package bikes.bdood.warehouse.service.lmpl;
 import bikes.bdood.warehouse.entity.BackWheel;
 import bikes.bdood.warehouse.entity.Body;
 import bikes.bdood.warehouse.mapper.MapperBackWheel;
+import bikes.bdood.warehouse.model.BackWheelModel;
 import bikes.bdood.warehouse.repository.RepositoryBackWheel;
 import bikes.bdood.warehouse.service.ServiceBackWheel;
 import org.springframework.stereotype.Service;
@@ -31,6 +32,11 @@ public class ServiceBackWheelLmpl implements ServiceBackWheel {
 
     public void delete(Long aLong) {
         repositoryBackWheel.deleteById(aLong);
+    }
+
+    @Override
+    public List<BackWheelModel> batchCreate(List<BackWheelModel> backWheels) {
+        return mapperBackWheel.entitiesToModels(repositoryBackWheel.saveAll(mapperBackWheel.ModelToEntities(backWheels)));
     }
 
     public BackWheel update(Long id, BackWheel backWheel) {

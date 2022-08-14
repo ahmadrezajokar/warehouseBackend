@@ -28,7 +28,7 @@ public class MapperStirrupLmpl implements MapperStirrup {
         stirrupModel.setId(stirrup.getId());
         stirrupModel.setCreate(stirrup.getCreate());
         stirrupModel.setUpdate(stirrup.getUpdate());
-        stirrupModel.setUsers(stirrup.getBikes());
+        stirrupModel.setBikes(stirrup.getBikes());
         stirrupModel.setAnInt(stirrup.getAnInt());
         stirrupModel.setName(stirrup.getName());
         return stirrupModel;
@@ -43,7 +43,7 @@ public class MapperStirrupLmpl implements MapperStirrup {
        stirrup.setId(stirrupModel.getId());
        stirrup.setCreate(stirrupModel.getCreate());
        stirrup.setUpdate(stirrupModel.getUpdate());
-       stirrup.setBikes(stirrupModel.getUsers());
+       stirrup.setBikes(stirrupModel.getBikes());
        stirrup.setAnInt(stirrupModel.getAnInt());
        stirrup.setName(stirrupModel.getName());
         return stirrup;

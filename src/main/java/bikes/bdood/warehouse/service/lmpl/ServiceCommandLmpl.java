@@ -3,6 +3,7 @@ package bikes.bdood.warehouse.service.lmpl;
 import bikes.bdood.warehouse.entity.Body;
 import bikes.bdood.warehouse.entity.Command;
 import bikes.bdood.warehouse.mapper.MapperCommand;
+import bikes.bdood.warehouse.model.CommandModel;
 import bikes.bdood.warehouse.repository.RepositoryCommand;
 import bikes.bdood.warehouse.service.ServiceCommand;
 import org.springframework.stereotype.Service;
@@ -32,6 +33,11 @@ public class ServiceCommandLmpl implements ServiceCommand {
 
     public void delete(Long aLong) {
         repositoryCommand.deleteById(aLong);
+    }
+
+    @Override
+    public List<CommandModel> batchCreate(List<CommandModel> backWheels) {
+        return mapperCommand.EntitiesToModels(repositoryCommand.saveAll(mapperCommand.ModelsToEntities(backWheels)));
     }
 
     public Command update(Long id, Command command) {

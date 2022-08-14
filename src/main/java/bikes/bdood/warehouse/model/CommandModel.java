@@ -7,6 +7,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import javax.persistence.CascadeType;
+import javax.persistence.FetchType;
+import javax.persistence.ManyToOne;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.HashSet;
@@ -29,6 +32,6 @@ public class CommandModel implements Serializable {
     private LocalDateTime create;
     @JsonProperty(value = "update_at")
     private LocalDateTime update;
-    @JsonProperty(value = "users")
-    private Bikes users;
+    @JsonProperty(value = "bikes")
+    private Bikes bikes;
 }

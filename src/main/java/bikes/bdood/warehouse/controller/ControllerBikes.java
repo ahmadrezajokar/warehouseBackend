@@ -34,6 +34,12 @@ public class ControllerBikes {
         return serviceBikes.update(id,bikes);
     }
 
+    @GetMapping("/get/{numberBikes}")
+    public List<Bikes> findByNumberBikes(@PathVariable("numberBikes") Long numberBikes){
+        return serviceBikes.findByNumberBikes(numberBikes);
+    }
+
+
     @DeleteMapping("/delete/{id}")
     public void delete(@PathVariable("id") Long id) {
         serviceBikes.deleteUser(id);

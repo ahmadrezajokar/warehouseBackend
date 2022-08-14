@@ -6,6 +6,7 @@ package bikes.bdood.warehouse.service;
 
 import bikes.bdood.warehouse.entity.BackWheel;
 import bikes.bdood.warehouse.entity.FrontWheel;
+import bikes.bdood.warehouse.model.FrontWheelModel;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,4 +22,8 @@ public interface ServiceFrontWheel {
       FrontWheel update(Long id, FrontWheel frontWheel);
 
       void delete(Long id);
+
+    List<FrontWheelModel> batchCreate(List<FrontWheelModel> frontWheelModels);
+
+
 }

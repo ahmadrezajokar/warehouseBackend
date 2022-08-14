@@ -32,7 +32,7 @@ public class MapperDocumentsLmpl implements MapperDocuments {
         documentsModel.setText(documents.getText());
         documentsModel.setCreate(documents.getCreate());
         documentsModel.setUpdate(documents.getUpdate());
-        documentsModel.setUsers(documents.getBikes());
+        documentsModel.setBikes(documents.getBikes());
         return documentsModel;
     }
 
@@ -47,7 +47,7 @@ public class MapperDocumentsLmpl implements MapperDocuments {
         documents.setText(documentsModel.getText());
         documents.setCreate(documentsModel.getCreate());
         documents.setUpdate(documentsModel.getUpdate());
-        documents.setBikes(documentsModel.getUsers());
+        documents.setBikes(documentsModel.getBikes());
         return documents;
     }
 

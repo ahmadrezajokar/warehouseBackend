@@ -2,6 +2,8 @@ package bikes.bdood.warehouse.controller;
 
 import bikes.bdood.warehouse.entity.BackWheel;
 import bikes.bdood.warehouse.entity.Saddle;
+import bikes.bdood.warehouse.model.FrontWheelModel;
+import bikes.bdood.warehouse.model.SaddleModel;
 import bikes.bdood.warehouse.service.ServiceSaddle;
 import org.springframework.web.bind.annotation.*;
 
@@ -31,6 +33,11 @@ public class ControllerSaddle {
     public Saddle update(@PathVariable("id") Long id,
                             @RequestBody Saddle saddle) {
         return serviceSaddle.update(id,saddle);
+    }
+
+    @PostMapping("/batchCreate")
+    public List<SaddleModel> batchCreate(@RequestBody List<SaddleModel> saddleModels) {
+        return serviceSaddle.batchCreate(saddleModels);
     }
 
     @DeleteMapping("/delete/{id}")

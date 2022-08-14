@@ -3,6 +3,8 @@ package bikes.bdood.warehouse.service.lmpl;
 import bikes.bdood.warehouse.entity.Body;
 import bikes.bdood.warehouse.entity.Stirrup;
 import bikes.bdood.warehouse.mapper.MapperStirrup;
+import bikes.bdood.warehouse.model.SaddleModel;
+import bikes.bdood.warehouse.model.StirrupModel;
 import bikes.bdood.warehouse.repository.RepositoryStirrup;
 import bikes.bdood.warehouse.service.ServiceStirrup;
 import org.springframework.stereotype.Service;
@@ -30,6 +32,11 @@ public class ServiceStirrupLmpl implements ServiceStirrup {
 
     public void delete(Long aLong) {
         repositoryStirrup.deleteById(aLong);
+    }
+
+    @Override
+    public List<StirrupModel> batchCreate(List<StirrupModel> stirrupModels) {
+        return mapperStirrup.entitiesToModels(repositoryStirrup.saveAll(mapperStirrup.ModelToEntities(stirrupModels)));
     }
 
     public Stirrup update(Long id, Stirrup stirrup) {

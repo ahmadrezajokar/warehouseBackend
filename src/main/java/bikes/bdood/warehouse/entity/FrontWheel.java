@@ -21,7 +21,7 @@ import java.util.Set;
 @NoArgsConstructor
 @Getter
 @Setter
-@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "name")
 public class FrontWheel {
 
 
@@ -42,6 +42,6 @@ public class FrontWheel {
     @Column(name = "update_at")
     private LocalDateTime update;
 
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne
     private Bikes bikes;
 }

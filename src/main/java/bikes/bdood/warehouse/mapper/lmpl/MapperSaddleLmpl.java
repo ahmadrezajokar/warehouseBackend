@@ -30,7 +30,7 @@ public class MapperSaddleLmpl implements MapperSaddle {
         saddleModel.setId(saddle.getId());
         saddleModel.setCreate(saddle.getCreate());
         saddleModel.setUpdate(saddle.getUpdate());
-        saddleModel.setUsers(saddle.getBikes());
+        saddleModel.setBikes(saddle.getBikes());
         saddleModel.setAnInt(saddle.getAnInt());
         saddleModel.setName(saddle.getName());
         return saddleModel;
@@ -45,7 +45,7 @@ public class MapperSaddleLmpl implements MapperSaddle {
         saddle.setId(saddleModel.getId());
         saddle.setCreate(saddleModel.getCreate());
         saddle.setUpdate(saddleModel.getUpdate());
-        saddle.setBikes(saddleModel.getUsers());
+        saddle.setBikes(saddleModel.getBikes());
         saddle.setAnInt(saddleModel.getAnInt());
         saddle.setName(saddleModel.getName());
         return saddle;

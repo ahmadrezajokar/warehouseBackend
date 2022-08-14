@@ -33,6 +33,6 @@ public class BackWheelModel implements Serializable {
     private LocalDateTime create;
     @JsonProperty(value = "update_at")
     private LocalDateTime update;
-    @JsonProperty(value = "users")
-    private Bikes users ;
+    @JsonProperty(value = "bikes")
+    private Bikes bikes ;
 }

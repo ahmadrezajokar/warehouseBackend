@@ -16,13 +16,10 @@ public class ServiceBikesLmpl implements ServiceBikes {
 
     private final RepositoryBikes repositoryBikes;
 
-    private final RepositoryUser repositoryUser;
-
     private final MapperBikes mapperBikes;
 
-    public ServiceBikesLmpl(RepositoryBikes repositoryBikes, RepositoryUser repositoryUser, MapperBikes mapperBikes) {
+    public ServiceBikesLmpl(RepositoryBikes repositoryBikes, MapperBikes mapperBikes) {
         this.repositoryBikes = repositoryBikes;
-        this.repositoryUser = repositoryUser;
         this.mapperBikes = mapperBikes;
     }
 
@@ -36,6 +33,11 @@ public class ServiceBikesLmpl implements ServiceBikes {
 
     public void deleteUser(Long aLong) {
         repositoryBikes.deleteById(aLong);
+    }
+
+    @Override
+    public List<Bikes> findByNumberBikes(Long id) {
+        return repositoryBikes.findByNumberBikes(id);
     }
 
     public Bikes update(Long id, Bikes bikes) {

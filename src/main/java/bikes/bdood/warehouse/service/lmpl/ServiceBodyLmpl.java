@@ -32,8 +32,10 @@ public class ServiceBodyLmpl implements ServiceBody {
 
     @Override
     public List<BodyModel> batchCreate(List<BodyModel> bodyModels) {
+//        var entities = repositoryBody.saveAll(mapperBody.ModelsToEntities(bodyModels));
+//        var map = mapperBody.EntitiesToModels(entities);
+//        return map;
         return mapperBody.EntitiesToModels(repositoryBody.saveAll(mapperBody.ModelsToEntities(bodyModels)));
-
     }
 
 

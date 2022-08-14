@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Getter
 @Setter
-@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "text")
 public class Documents {
 
 
@@ -37,6 +37,6 @@ public class Documents {
     @Column(name = "update_at")
     private LocalDateTime update;
 
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne
     private Bikes bikes;
 }

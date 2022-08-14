@@ -22,7 +22,7 @@ import java.util.Set;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "name")
 public class Body {
 
 
@@ -42,6 +42,6 @@ public class Body {
     @Column(name = "update_at")
     private LocalDateTime update;
 
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne
     private Bikes bikes;
 }

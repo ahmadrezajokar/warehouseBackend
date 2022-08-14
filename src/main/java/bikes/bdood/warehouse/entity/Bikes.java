@@ -1,7 +1,7 @@
 package bikes.bdood.warehouse.entity;
 
-
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -18,9 +18,8 @@ import java.util.Set;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "numberBikes")
 public class Bikes {
-
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -30,23 +29,29 @@ public class Bikes {
 
     private String chassisNumber;
 
-    @OneToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "bikes")
     private Set<Documents> documents = new HashSet<>();
-    @OneToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
-    private Set<Lock> locks = new HashSet<>();
-    @OneToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
-    private Set<FrontWheel> frontWheels = new HashSet<>();
-    @OneToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
-    private Set<Command> commands = new HashSet<>();
-    @OneToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
-    private Set<Body> bodies = new HashSet<>();
-    @OneToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
-    private Set<BackWheel> backWheels = new HashSet<>();
-    @OneToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
-    private Set<Stirrup> stirrups = new HashSet<>();
-    @OneToMany(mappedBy = "bikes",cascade = CascadeType.PERSIST,fetch = FetchType.LAZY)
-    private Set<Saddle> saddles = new HashSet<>();
 
+    @OneToMany(mappedBy = "bikes")
+    private Set<Lock> locks = new HashSet<>();
+
+    @OneToMany(mappedBy = "bikes")
+    private Set<FrontWheel> frontWheels = new HashSet<>();
+
+    @OneToMany(mappedBy = "bikes")
+    private Set<Command> commands = new HashSet<>();
+
+    @OneToMany(mappedBy = "bikes")
+    private Set<Body> bodies = new HashSet<>();
+
+    @OneToMany(mappedBy = "bikes")
+    private Set<BackWheel> backWheels = new HashSet<>();
+
+    @OneToMany(mappedBy = "bikes")
+    private Set<Stirrup> stirrups = new HashSet<>();
+
+    @OneToMany(mappedBy = "bikes")
+    private Set<Saddle> saddles = new HashSet<>();
 
     @ManyToOne(fetch = FetchType.EAGER)
     private Users users;

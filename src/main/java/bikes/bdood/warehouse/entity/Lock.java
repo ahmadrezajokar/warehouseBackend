@@ -20,7 +20,7 @@ import java.util.Set;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "id")
+@JsonIdentityInfo(generator = ObjectIdGenerators.PropertyGenerator.class, property = "name")
 public class Lock {
 
     @Id
@@ -31,6 +31,8 @@ public class Lock {
 
     private int anInt;
 
+    private Boolean click = false;
+
     @CreationTimestamp
     @Column(name = "create_at")
     private LocalDateTime create;
@@ -39,6 +41,6 @@ public class Lock {
     @Column(name = "update_at")
     private LocalDateTime update;
 
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne
     private Bikes bikes;
 }

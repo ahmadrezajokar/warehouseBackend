@@ -24,11 +24,13 @@ public class LockModel implements Serializable {
     private String name;
     @JsonProperty(value = "anInt")
     private int anInt;
+    @JsonProperty(value = "click")
+    private Boolean click = false;
     @JsonProperty(value = "create_at")
     private LocalDateTime create;
     @JsonProperty(value = "update_at")
     private LocalDateTime update;
-    @JsonProperty(value = "users")
-    private Bikes users;
+    @JsonProperty(value = "bikes")
+    private Bikes bikes;
 
 }

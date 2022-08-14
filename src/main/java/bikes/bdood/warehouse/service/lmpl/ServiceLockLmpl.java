@@ -3,6 +3,7 @@ package bikes.bdood.warehouse.service.lmpl;
 import bikes.bdood.warehouse.entity.Body;
 import bikes.bdood.warehouse.entity.Lock;
 import bikes.bdood.warehouse.mapper.MapperLock;
+import bikes.bdood.warehouse.model.LockModel;
 import bikes.bdood.warehouse.repository.RepositoryLock;
 import bikes.bdood.warehouse.service.ServiceLock;
 import org.springframework.stereotype.Service;
@@ -29,6 +30,11 @@ public class ServiceLockLmpl implements ServiceLock {
     }
     public void delete(Long aLong) {
         repositoryLock.deleteById(aLong);
+    }
+
+    @Override
+    public List<LockModel> batchCreate(List<LockModel> lockModels) {
+        return mapperLock.entitiesToModels(repositoryLock.saveAll(mapperLock.ModelToEntities(lockModels)));
     }
 
     public Lock update(Long id, Lock Lock) {

@@ -4,7 +4,6 @@ package bikes.bdood.warehouse.service;
 
 
 import bikes.bdood.warehouse.entity.Bikes;
-import bikes.bdood.warehouse.entity.Users;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
@@ -20,4 +19,7 @@ public interface ServiceBikes {
       Bikes update(Long id, Bikes bikes);
 
       void deleteUser(Long id);
+
+   //   @Query("from Bikes a where Users.id = :user_id")
+   List<Bikes> findByNumberBikes(Long id);
 }

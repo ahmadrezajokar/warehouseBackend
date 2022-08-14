@@ -3,6 +3,7 @@ package bikes.bdood.warehouse.service.lmpl;
 import bikes.bdood.warehouse.entity.Body;
 import bikes.bdood.warehouse.entity.Saddle;
 import bikes.bdood.warehouse.mapper.MapperSaddle;
+import bikes.bdood.warehouse.model.SaddleModel;
 import bikes.bdood.warehouse.repository.RepositorySaddle;
 import bikes.bdood.warehouse.service.ServiceSaddle;
 import org.springframework.stereotype.Service;
@@ -30,6 +31,11 @@ public class ServiceSaddleLmpl implements ServiceSaddle {
 
     public void delete(Long aLong) {
         repositorySaddle.deleteById(aLong);
+    }
+
+    @Override
+    public List<SaddleModel> batchCreate(List<SaddleModel> saddleModels) {
+        return mapperSaddle.entitiesToModels(repositorySaddle.saveAll(mapperSaddle.modelsToEntities(saddleModels)));
     }
 
     public Saddle update(Long id, Saddle saddle) {
